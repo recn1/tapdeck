@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>TapDeck</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:linear-gradient(160deg,var(--bg),var(--bg2) 60%,var(--bg));color:var(--text);min-height:100dvh;padding:16px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:7px}
+.logo i{background:var(--bg2);border-radius:3px}.logo i:nth-child(2){background:#fff}
+.top b{font-size:18px}.top span{color:var(--muted);font-size:12px;display:block}
+.status{margin-left:auto;font-size:12px;color:#4ade80;background:var(--panel);border:1px solid var(--border);padding:6px 12px;border-radius:999px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px}
+.btn{aspect-ratio:1;border-radius:20px;background:linear-gradient(160deg,var(--btn),var(--btn));border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:14px;color:var(--text);cursor:pointer;user-select:none}
+.btn:active{transform:scale(.96);border-color:rgba(128,128,128,.7)}
+.btn b{font-size:30px}
+.live{background:linear-gradient(160deg,#451a1a,#2a1010);border-color:#b45309;color:#fecaca}
+.gold{background:linear-gradient(160deg,rgba(128,128,128,.25),rgba(128,128,128,.06));border-color:rgba(128,128,128,.5);color:var(--accentText)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--panel);border:1px solid rgba(128,128,128,.5);color:var(--accentText);padding:12px 20px;border-radius:999px;font-size:14px;transition:.25s;opacity:0;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%);opacity:1}
+
+:root{--bg:#0d1220;--bg2:#111827;--panel:#151d33;--border:#2a3350;--btn:#1a233d;--accent:#f59e0b;--accent2:#facc15;--accentText:#fde68a;--text:#f3f4f6;--text2:#cbd5e1;--muted:#9ca3af}
+body[data-theme="neon"]{--bg:#07090e;--bg2:#0d121d;--panel:#0d121d;--border:#1c2536;--btn:#121a2c;--accent:#a855f7;--accent2:#22d3ee;--accentText:#e9d5ff;--text:#f8fafc;--text2:#cbd5e1;--muted:#94a3b8}
+body[data-theme="cyan"]{--bg:#060b13;--bg2:#090e17;--panel:#0a101d;--border:#162235;--btn:#0d1830;--accent:#0084ff;--accent2:#4de1ff;--accentText:#bae6fd;--text:#ffffff;--text2:#dbeafe;--muted:#607b96}
+body[data-theme="glass"]{--bg:#06201d;--bg2:#0a2e2a;--panel:#0d3833;--border:#155e55;--btn:#10453f;--accent:#14b8a6;--accent2:#5eead4;--accentText:#ccfbf1;--text:#f0fdfa;--text2:#99f6e4;--muted:#5ea8a0}
+body[data-theme="sunset"]{--bg:#1c0f14;--bg2:#2a1218;--panel:#33161f;--border:#57202e;--btn:#3d1a26;--accent:#f97316;--accent2:#f43f5e;--accentText:#fed7aa;--text:#fff7ed;--text2:#fecdd3;--muted:#c08a94}
+body[data-theme="light"]{--bg:#f4f6fb;--bg2:#e8ecf5;--panel:#ffffff;--border:#d7deeb;--btn:#ffffff;--accent:#2563eb;--accent2:#06b6d4;--accentText:#1d4ed8;--text:#111827;--text2:#374151;--muted:#6b7280}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo"><i></i><i></i><i></i><i></i></div>
+  <div><b>TapDeck</b><span id="sub">Csatlakozva a PC-hez</span></div>
+  <div class="status" id="status">● Élő</div>
+</div>
+<div id="metrics" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div>
+<div class="grid" id="grid"></div>
+<div class="toast" id="toast"></div>
+<script>
+const key=new URLSearchParams(location.search).get('k')||localStorage.getItem('tapdeck-key')||'';
+if(key)localStorage.setItem('tapdeck-key',key);
+const headers={'X-TapDeck-Key':key};
+async function load(){
+  try{
+    const st=await (await fetch('/api/status',{headers})).json();
+    if(st.theme)document.body.dataset.theme=st.theme;
+    const r=await fetch('/api/buttons',{headers});
+    if(!r.ok)throw new Error(r.status);
+    const buttons=await r.json();
+    const grid=document.getElementById('grid');grid.innerHTML='';
+    let lastGroup='';
+    buttons.forEach(b=>{
+      if(b.group&&b.group!==lastGroup){
+        lastGroup=b.group;
+        const h=document.createElement('div');
+        h.textContent=b.group;
+        h.style.cssText='grid-column:1/-1;font-weight:700;font-size:16px;color:var(--accentText);margin-top:8px';
+        grid.appendChild(h);
+      }
+      const d=document.createElement('div');
+      d.className='btn '+(b.style||'');
+      d.innerHTML='<b>'+b.icon+'</b>'+b.label;
+      d.onclick=async()=>{
+        if(navigator.vibrate)navigator.vibrate(15);
+        try{
+          const res=await fetch('/api/press/'+b.id,{method:'POST',headers,body:'{}'});
+          const j=await res.json();toast(j.message);
+        }catch(e){toast('Nincs kapcsolat a PC-vel');}
+      };
+      grid.appendChild(d);
+    });
+    document.getElementById('status').textContent='● Élő';
+    document.getElementById('status').style.color='#4ade80';
+  }catch(e){
+    document.getElementById('status').textContent='● Nincs kapcsolat';
+    document.getElementById('status').style.color='#f87171';
+    document.getElementById('sub').textContent='Ellenőrizd, fut-e a TapDeck a PC-n';
+  }
+}
+let t;
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(t);t=setTimeout(()=>el.classList.remove('show'),2600);
+}
+async function loadMetrics(){
+  try{
+    const m=await (await fetch('/api/metrics',{headers})).json();
+    const chip=(t,v)=>'<span style="background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:7px 13px;font-size:13px;color:var(--text2)">'+t+' <b style="color:var(--accentText)">'+v+'</b></span>';
+    document.getElementById('metrics').innerHTML=
+      chip('CPU',m.cpuPercent+'%')+chip('RAM',m.ramPercent+'%')
+      +(m.gpu?chip('GPU',(m.gpuPercent??0)+'%'):'')
+      +chip('↓',m.netDownMbps+' Mb/s')+chip('↑',m.netUpMbps+' Mb/s');
+  }catch(e){}
+}
+load();loadMetrics();setInterval(load,8000);setInterval(loadMetrics,3000);
+</script>
+</body>
+</html>

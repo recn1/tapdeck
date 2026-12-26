@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>TapDeck</title>
+<style>
+*{box-sizing:border-box;font-family:"Segoe UI",system-ui,sans-serif}
+body{margin:0;background:linear-gradient(145deg,var(--bg),var(--bg2) 55%,var(--bg));color:var(--text);min-height:100vh}
+.top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:8px}
+.logo i{background:var(--bg2);border-radius:3px}.logo i:nth-child(2){background:#fff}
+.top b{font-size:18px}.top span{color:var(--muted);font-size:12px;display:block}
+.pill{margin-left:auto;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--text2)}
+.pill b{color:var(--accent);font-size:13px}
+.body{display:flex;min-height:calc(100vh - 67px)}
+.side{width:190px;padding:18px 12px;border-right:1px solid var(--border);font-size:14px;color:var(--text2);flex:none}
+.side small{color:#6b7280;letter-spacing:.12em;font-size:10px;display:block;margin:6px 10px 10px}
+.side div{padding:11px 12px;border-radius:11px;margin-bottom:5px;cursor:pointer}
+.side div:hover{background:var(--panel)}
+.side .on{background:linear-gradient(90deg,rgba(128,128,128,.28),rgba(128,128,128,.05));color:var(--accentText);border:1px solid rgba(128,128,128,.35)}
+.main{flex:1;padding:20px;overflow:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--border);border-radius:18px;padding:16px;position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;right:-34px;top:-34px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(250,204,21,.32),transparent 70%)}
+.card small{color:var(--muted);font-size:12px}.card h2{margin:9px 0 3px;font-size:27px}.card span{color:var(--accent2);font-size:13px}
+h4{margin:6px 0 12px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px}
+.btn{aspect-ratio:1.2;border-radius:18px;background:linear-gradient(160deg,var(--btn),var(--btn));border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--text);cursor:pointer;transition:.15s}
+.btn:hover{border-color:rgba(128,128,128,.6);transform:translateY(-2px)}
+.btn b{font-size:23px}
+.live{background:linear-gradient(160deg,#451a1a,#2a1010);border-color:#b45309;color:#fecaca}
+.gold{background:linear-gradient(160deg,rgba(128,128,128,.25),rgba(128,128,128,.06));border-color:rgba(128,128,128,.5);color:var(--accentText)}
+.qr{display:flex;align-items:center;gap:16px;margin-top:18px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:16px}
+.qrbox{width:84px;height:84px;background:#fff;border-radius:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:10px;flex:none}
+.qrbox i{background:var(--bg2);border-radius:2px}.qrbox i:nth-child(2n){background:#fff}
+.qr small{color:var(--muted);display:block;margin-top:3px;font-size:13px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--panel);border:1px solid rgba(128,128,128,.5);color:var(--accentText);padding:12px 20px;border-radius:999px;font-size:14px;transition:.25s;opacity:0}
+.toast.show{transform:translateX(-50%);opacity:1}
+@media(max-width:760px){.side{display:none}.main{padding:14px}}
+.preset{background:var(--panel);border:1px solid var(--border);color:var(--accentText);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:13px;margin-right:8px}
+.preset:hover{border-color:rgba(128,128,128,.6)}
+input{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:9px 12px;font-size:13px}
+
+:root{--bg:#0d1220;--bg2:#111827;--panel:#151d33;--border:#2a3350;--btn:#1a233d;--accent:#f59e0b;--accent2:#facc15;--accentText:#fde68a;--text:#f3f4f6;--text2:#cbd5e1;--muted:#9ca3af}
+body[data-theme="neon"]{--bg:#07090e;--bg2:#0d121d;--panel:#0d121d;--border:#1c2536;--btn:#121a2c;--accent:#a855f7;--accent2:#22d3ee;--accentText:#e9d5ff;--text:#f8fafc;--text2:#cbd5e1;--muted:#94a3b8}
+body[data-theme="cyan"]{--bg:#060b13;--bg2:#090e17;--panel:#0a101d;--border:#162235;--btn:#0d1830;--accent:#0084ff;--accent2:#4de1ff;--accentText:#bae6fd;--text:#ffffff;--text2:#dbeafe;--muted:#607b96}
+body[data-theme="glass"]{--bg:#06201d;--bg2:#0a2e2a;--panel:#0d3833;--border:#155e55;--btn:#10453f;--accent:#14b8a6;--accent2:#5eead4;--accentText:#ccfbf1;--text:#f0fdfa;--text2:#99f6e4;--muted:#5ea8a0}
+body[data-theme="sunset"]{--bg:#1c0f14;--bg2:#2a1218;--panel:#33161f;--border:#57202e;--btn:#3d1a26;--accent:#f97316;--accent2:#f43f5e;--accentText:#fed7aa;--text:#fff7ed;--text2:#fecdd3;--muted:#c08a94}
+body[data-theme="light"]{--bg:#f4f6fb;--bg2:#e8ecf5;--panel:#ffffff;--border:#d7deeb;--btn:#ffffff;--accent:#2563eb;--accent2:#06b6d4;--accentText:#1d4ed8;--text:#111827;--text2:#374151;--muted:#6b7280}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo"><i></i><i></i><i></i><i></i></div>
+  <div><b>TapDeck</b><span data-i18n="tagline">A telefonod a vezérlőd</span></div>
+  <div class="pill" id="pill"><b>●</b> Telefon még nincs párosítva</div>
+</div>
+<div class="body">
+  <div class="side">
+    <small>FŐMENÜ</small>
+    <div class="on" data-view="buttons" onclick="showView('buttons',this)">▦&nbsp; <span data-i18n="buttons">Gombok</span></div>
+    <div data-view="presets" onclick="showView('presets',this)">◫&nbsp; <span data-i18n="presets">Készletek</span></div>
+    <div data-view="phone" onclick="showView('phone',this)">▣&nbsp; <span data-i18n="phone">Telefon</span></div>
+    <div data-view="monitor" onclick="showView('monitor',this)">📊&nbsp; Rendszer</div>
+    <div data-view="settings" onclick="showView('settings',this)">⚙&nbsp; <span data-i18n="settings">Beállítások</span></div>
+    <small style="margin-top:22px">GYORS</small>
+    <div onclick="preset('obs');showView('buttons')">●&nbsp; OBS</div>
+    <div onclick="preset('discord');showView('buttons')">🎧&nbsp; Discord</div>
+    <div onclick="preset('media');showView('buttons')">🎵&nbsp; Spotify</div>
+  </div>
+  <div class="main">
+<div id="view-buttons">
+    <div class="cards">
+      <div class="card"><small>Gombok</small><h2 id="btnCount">–</h2><span>kattints egy gombra a teszteléshez</span></div>
+      <div class="card"><small>Telefon</small><h2 id="phoneState">—</h2><span id="phoneSub">párosításra vár</span></div>
+      <div class="card"><small>OBS állapot</small><h2 id="obsState">—</h2><span id="obsSub">ellenőrzés…</span></div>
+    </div>
+    <h4 data-i18n="myButtons">Gombjaim</h4>
+<div style="margin-bottom:14px">
+<button class="preset" onclick="preset('all')">Összes program</button>
+<button class="preset" onclick="preset('obs')">OBS</button>
+<button class="preset" onclick="preset('discord')">Discord</button>
+<button class="preset" onclick="preset('teamspeak')">TeamSpeak</button>
+<button class="preset" onclick="preset('streamlabs')">Streamlabs</button>
+<button class="preset" onclick="preset('vmix')">vMix</button>
+<button class="preset" onclick="preset('xsplit')">XSplit</button>
+<button class="preset" onclick="preset('prism')">PRISM</button>
+<button class="preset" onclick="preset('twitch')">Twitch</button>
+<button class="preset" onclick="preset('media')">Média</button>
+</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+<button class="preset" id="editToggle" onclick="toggleEdit()">✎ Szerkesztés</button>
+<button class="preset" id="addToggle" onclick="toggleAdd()">＋ Új gomb</button>
+<span id="editBar" style="display:none;gap:8px">
+<button class="preset" onclick="selectAll()">Mind kijelölése</button>
+<button class="preset" id="deleteSel" onclick="deleteSelected()" style="color:#fecaca;border-color:#b45309">Kijelöltek törlése (0)</button>
+</span>
+</div>
+<div id="addPanel" class="qr" style="display:none;flex-direction:column;align-items:stretch;margin:0 0 14px">
+<div><b>Új gomb hozzáadása</b><small>Töltsd ki, és kész. Több gombhoz írd őket külön sorba alul.</small></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<input id="newLabel" placeholder="Gomb neve" size="16">
+<input id="newIcon" placeholder="Ikon (pl. ★)" size="8" maxlength="2">
+<select id="newAction" style="background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px">
+<option value="hotkey">Gyorsbillentyű</option>
+<option value="obs-scene">OBS jelenet</option>
+<option value="obs-stream">OBS élő adás</option>
+<option value="obs-record">OBS felvétel</option>
+<option value="obs-mute">OBS némítás</option>
+<option value="media">Média gomb</option>
+<option value="url">Weboldal / program</option>
+<option value="ts-mute">TeamSpeak némítás</option>
+<option value="ts-deafen">TeamSpeak süketítés</option>
+<option value="slobs-stream">Streamlabs élő adás</option>
+<option value="slobs-record">Streamlabs felvétel</option>
+</select>
+<input id="newValue" placeholder="Érték (pl. ctrl+shift+m)" size="22">
+<button class="preset" onclick="addButton()">Hozzáadás</button>
+</div>
+<div><b>Több gomb egyszerre</b><small>Egy sor = egy gomb. Formátum: Név | billentyűkombináció. Példa: Némítás | ctrl+shift+m</small></div>
+<textarea id="bulkText" rows="4" placeholder="Némítás | ctrl+shift+m&#10;Kamera | ctrl+shift+c&#10;Jelenet váltás | ctrl+shift+s" style="background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:12px;font-size:14px"></textarea>
+<div><button class="preset" onclick="addBulk()">Összes hozzáadása</button></div>
+</div>
+<div class="grid" id="grid"></div>
+    <div class="qr">
+      <img id="qrimg" src="__QR_DATA_URI__" width="96" height="96" style="border-radius:12px;background:#fff;padding:6px" alt="QR kód">
+      <div><b>Párosítás telefonnal</b><small>Olvasd be a QR kódot a telefonod kamerájával, és kész. Nincs IP-cím, nincs beállítás.</small><small id="pairUrl">__PAIR_URL__</small></div>
+    </div>
+</div>
+<div id="view-presets" style="display:none">
+<h4 data-i18n="presets">Készletek</h4>
+<p style="color:var(--muted);font-size:14px">Egy kattintással betölthető gombkészletek. A telefonon is azonnal megjelennek.</p>
+<div class="grid">
+<div class="btn gold" onclick="preset('all');showView('buttons')"><b>▦</b>Összes program</div>
+<div class="btn live" onclick="preset('obs');showView('buttons')"><b>●</b>OBS készlet</div>
+<div class="btn gold" onclick="preset('discord');showView('buttons')"><b>🎧</b>Discord készlet</div>
+<div class="btn" onclick="preset('media');showView('buttons')"><b>🎵</b>Média készlet</div>
+<div class="btn" onclick="preset('streamlabs');showView('buttons')"><b>◆</b>Streamlabs készlet</div>
+<div class="btn" onclick="preset('vmix');showView('buttons')"><b>▣</b>vMix készlet</div>
+<div class="btn" onclick="preset('teamspeak');showView('buttons')"><b>🎙</b>TeamSpeak készlet</div>
+<div class="btn" onclick="preset('xsplit');showView('buttons')"><b>✕</b>XSplit készlet</div>
+<div class="btn" onclick="preset('prism');showView('buttons')"><b>◈</b>PRISM készlet</div>
+<div class="btn" onclick="preset('twitch');showView('buttons')"><b>▤</b>Twitch Studio készlet</div>
+</div>
+<div class="qr" style="flex-direction:column;align-items:stretch">
+<div><b>Discord beállítás (egyszer kell)</b><small>A Discord alapból nem rendel billentyűt a némításhoz, ezért nem működött. Discord → Beállítások → Gyorsbillentyűk → Gyorsbillentyű hozzáadása: Némítás = Ctrl+Shift+M, Süketítés = Ctrl+Shift+D, Képernyő megosztás = Ctrl+Shift+S. Utána a TapDeck gombjai működnek, akkor is, ha a Discord a háttérben van.</small></div>
+<div><b>TeamSpeak beállítás</b><small>TeamSpeak → Eszközök → Beállítások → Kiegészítők → ClientQuery bekapcsolása. Az API kulcsot másold a TapDeck Beállításokba.</small></div>
+<div><b>Streamlabs beállítás</b><small>Streamlabs → Beállítások → Távoli vezérlés → API token másolása a TapDeck Beállításokba.</small></div>
+</div>
+</div>
+<div id="view-phone" style="display:none">
+<h4>Telefon párosítása</h4>
+<div class="qr">
+<img src="__QR_DATA_URI__" width="180" height="180" style="border-radius:14px;background:#fff;padding:8px" alt="QR kód">
+<div><b>1. Olvasd be a QR kódot</b><small>a telefonod kamerájával (ugyanaz a Wi-Fi kell).</small>
+<b style="display:block;margin-top:12px">2. Add hozzá a Főképernyőhöz</b><small>Safari: Megosztás → Főképernyőhöz adás. Így teljes képernyős appként indul.</small>
+<b style="display:block;margin-top:12px">3. Kész</b><small>a gombok a telefonon is működnek, változáskor maguktól frissülnek.</small></div>
+</div>
+</div>
+<div id="view-monitor" style="display:none">
+<h4>Rendszerfigyelő</h4>
+<div class="cards" id="metricCards"></div>
+<p style="color:var(--muted);font-size:13px">Élőben frissül. A videokártya terhelése NVIDIA kártyánál jelenik meg.</p>
+</div>
+<div id="view-settings" style="display:none">
+<h4 data-i18n="settings">Beállítások</h4>
+<div class="qr" style="flex-wrap:wrap">
+<div><b data-i18n="design">Design</b><small data-i18n="designSub">A telefonon is ez a kinézet jelenik meg.</small></div>
+<select id="themeSel" onchange="applyTheme(this.value)" style="background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px">
+<option value="gold">LuxAuto Gold</option><option value="neon">Obsidian Neon</option>
+<option value="cyan">Cyber Cyan</option><option value="glass">Glass Teal</option>
+<option value="sunset">Sunset</option><option value="light">Minimal Light</option></select>
+<div><b data-i18n="language">Nyelv</b><small data-i18n="languageSub">Automatikus: a rendszer nyelve.</small></div>
+<select id="langSel" onchange="applyLang(this.value)" style="background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px">
+<option value="auto">Auto</option><option value="hu">Magyar</option><option value="en">English</option>
+<option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option>
+<option value="pt">Português</option><option value="it">Italiano</option><option value="pl">Polski</option>
+<option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option>
+<option value="ko">한국어</option></select>
+</div>
+<div class="qr" style="flex-direction:column;align-items:stretch">
+<div><b>Stream programok ezen a gépen</b><small>A TapDeck automatikusan felismeri a telepített programokat.</small></div>
+<div id="streamApps" style="display:grid;gap:8px"></div>
+<label style="font-size:14px;color:var(--text)"><input type="checkbox" id="autoStart"> Automatikus indítás a TapDeckkel együtt:
+<select id="streamAppSel" style="background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px">
+<option value="obs">OBS Studio</option><option value="streamlabs">Streamlabs</option>
+<option value="vmix">vMix</option><option value="xsplit">XSplit</option>
+<option value="prism">PRISM</option><option value="twitch">Twitch Studio</option>
+</select></label>
+</div>
+<div class="qr" style="flex-wrap:wrap">
+<div><b>OBS beállítás</b><small>OBS → Eszközök → WebSocket szerver beállítások. Ha jelszót állítottál be, írd ide.</small></div>
+<input id="obsHost" placeholder="127.0.0.1" size="12">
+<input id="obsPort" placeholder="4455" size="7">
+<input id="obsPass" type="password" placeholder="OBS jelszó (ha van)" size="18">
+<input id="slobsToken" placeholder="Streamlabs API token" size="22">
+<input id="tsKey" placeholder="TeamSpeak API kulcs" size="22">
+<button class="preset" onclick="saveSettings()">Mentés</button>
+</div>
+</div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const api='http://localhost:4790';
+let editMode=false;const selected=new Set();let currentButtons=[];
+const I18N={
+hu:{buttons:'Gombok',presets:'Készletek',phone:'Telefon',settings:'Beállítások',myButtons:'Gombjaim',tagline:'A telefonod a vezérlőd',design:'Design',designSub:'A telefonon is ez a kinézet jelenik meg.',language:'Nyelv',languageSub:'Automatikus: a rendszer nyelve.'},
+en:{buttons:'Buttons',presets:'Presets',phone:'Phone',settings:'Settings',myButtons:'My buttons',tagline:'Your phone is your controller',design:'Design',designSub:'The phone uses the same look.',language:'Language',languageSub:'Automatic: system language.'},
+de:{buttons:'Tasten',presets:'Vorlagen',phone:'Telefon',settings:'Einstellungen',myButtons:'Meine Tasten',tagline:'Dein Telefon ist dein Controller',design:'Design',designSub:'Das Telefon nutzt dasselbe Aussehen.',language:'Sprache',languageSub:'Automatisch: Systemsprache.'},
+es:{buttons:'Botones',presets:'Preajustes',phone:'Teléfono',settings:'Ajustes',myButtons:'Mis botones',tagline:'Tu teléfono es tu mando',design:'Diseño',designSub:'El teléfono usa el mismo aspecto.',language:'Idioma',languageSub:'Automático: idioma del sistema.'},
+fr:{buttons:'Boutons',presets:'Préréglages',phone:'Téléphone',settings:'Paramètres',myButtons:'Mes boutons',tagline:'Ton téléphone est ta télécommande',design:'Design',designSub:'Le téléphone utilise le même style.',language:'Langue',languageSub:'Automatique : langue du système.'},
+pt:{buttons:'Botões',presets:'Predefinições',phone:'Telemóvel',settings:'Definições',myButtons:'Os meus botões',tagline:'O teu telemóvel é o teu comando',design:'Design',designSub:'O telemóvel usa o mesmo aspeto.',language:'Idioma',languageSub:'Automático: idioma do sistema.'},
+it:{buttons:'Pulsanti',presets:'Preset',phone:'Telefono',settings:'Impostazioni',myButtons:'I miei pulsanti',tagline:'Il tuo telefono è il tuo controller',design:'Design',designSub:'Il telefono usa lo stesso aspetto.',language:'Lingua',languageSub:'Automatico: lingua di sistema.'},
+pl:{buttons:'Przyciski',presets:'Presety',phone:'Telefon',settings:'Ustawienia',myButtons:'Moje przyciski',tagline:'Twój telefon to twój kontroler',design:'Wygląd',designSub:'Telefon używa tego samego wyglądu.',language:'Język',languageSub:'Automatycznie: język systemu.'},
+ru:{buttons:'Кнопки',presets:'Пресеты',phone:'Телефон',settings:'Настройки',myButtons:'Мои кнопки',tagline:'Ваш телефон — ваш контроллер',design:'Дизайн',designSub:'На телефоне тот же вид.',language:'Язык',languageSub:'Автоматически: язык системы.'},
+zh:{buttons:'按钮',presets:'预设',phone:'手机',settings:'设置',myButtons:'我的按钮',tagline:'你的手机就是你的控制器',design:'设计',designSub:'手机上使用相同外观。',language:'语言',languageSub:'自动：系统语言。'},
+ja:{buttons:'ボタン',presets:'プリセット',phone:'スマートフォン',settings:'設定',myButtons:'マイボタン',tagline:'スマホがコントローラーに',design:'デザイン',designSub:'スマホでも同じ見た目になります。',language:'言語',languageSub:'自動：システム言語。'},
+ko:{buttons:'버튼',presets:'프리셋',phone:'휴대폰',settings:'설정',myButtons:'내 버튼',tagline:'휴대폰이 컨트롤러가 됩니다',design:'디자인',designSub:'휴대폰에도 같은 디자인이 적용됩니다.',language:'언어',languageSub:'자동: 시스템 언어.'}
+};
+function applyTheme(t){document.body.dataset.theme=t||'gold';}
+function applyLang(l){
+  let lang=l;
+  if(!lang||lang==='auto')lang=(navigator.language||'en').slice(0,2);
+  const dict=I18N[lang]||I18N.en;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const v=dict[el.dataset.i18n];if(v)el.textContent=v;
+  });
+  document.documentElement.lang=lang;
+}
+
+async function load(){
+  try{
+    const buttons=await (await fetch(api+'/api/buttons')).json();currentButtons=buttons;
+    document.getElementById('btnCount').textContent=buttons.length;
+    const grid=document.getElementById('grid');grid.innerHTML='';
+    let lastGroup='';
+    buttons.forEach(b=>{
+      if(b.group&&b.group!==lastGroup){
+        lastGroup=b.group;
+        const h=document.createElement('div');
+        h.textContent=b.group;
+        h.style.cssText='grid-column:1/-1;font-weight:700;font-size:15px;color:var(--accentText);margin-top:8px';
+        grid.appendChild(h);
+      }
+      const d=document.createElement('div');
+      d.className='btn '+(b.style||'');
+      d.innerHTML=(editMode?'<span style="position:absolute;top:8px;right:10px;font-size:18px">'+(selected.has(b.id)?'☑':'☐')+'</span>':'')+'<b>'+b.icon+'</b>'+b.label;
+      d.style.position='relative';
+      if(editMode&&selected.has(b.id))d.style.outline='2px solid var(--accent)';
+      d.title='Kattintás: teszt · Jobb klikk: szerkesztés';
+      d.onclick=async()=>{
+        if(editMode){
+          selected.has(b.id)?selected.delete(b.id):selected.add(b.id);
+          updateEditBar();load();return;
+        }
+        const j=await (await fetch(api+'/api/press/'+b.id,{method:'POST',body:'{}'})).json();
+        toast(j.message);
+      };
+      d.oncontextmenu=async(e)=>{
+        e.preventDefault();
+        const label=prompt('Gomb neve (üresen hagyva törlődik):',b.label);if(label===null)return;
+        if(label.trim()===''){
+          const rest=buttons.filter(x=>x.id!==b.id);
+          await fetch(api+'/api/buttons',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rest)});
+          toast('Gomb törölve');load();return;
+        }
+        const value=prompt('Érték (jelenet neve / billentyű / program):',b.value||'');
+        if(value===null)return;
+        b.label=label;b.value=value;
+        await fetch(api+'/api/buttons',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(buttons)});
+        toast('Mentve');load();
+      };
+      grid.appendChild(d);
+    });
+    const st=await (await fetch(api+'/api/status')).json();
+    document.getElementById('phoneState').textContent=st.phoneConnected?'Csatlakoztatva':'—';
+    document.getElementById('phoneSub').textContent=st.phoneConnected?'a telefon látja a gombokat':'párosításra vár';
+    document.getElementById('pill').innerHTML=st.phoneConnected
+      ?'<b style="color:#4ade80">●</b> Telefon csatlakoztatva'
+      :'<b>●</b> Telefon még nincs párosítva';
+    document.getElementById('pairUrl').textContent=st.pairUrl;
+    document.getElementById('obsState').textContent=st.obsConnected?'Elérhető':'—';
+    document.getElementById('obsSub').textContent=st.obsConnected?'WebSocket kapcsolódva':'fut az OBS? WebSocket bekapcsolva?';
+  }catch(e){toast('A TapDeck szerver nem érhető el');}
+}
+
+function toggleEdit(){
+  editMode=!editMode;
+  if(!editMode)selected.clear();
+  document.getElementById('editToggle').textContent=editMode?'✓ Kész':'✎ Szerkesztés';
+  document.getElementById('editBar').style.display=editMode?'flex':'none';
+  updateEditBar();load();
+}
+function toggleAdd(){
+  const p=document.getElementById('addPanel');
+  p.style.display=p.style.display==='none'?'flex':'none';
+}
+function updateEditBar(){
+  document.getElementById('deleteSel').textContent='Kijelöltek törlése ('+selected.size+')';
+}
+function selectAll(){
+  currentButtons.forEach(b=>selected.add(b.id));
+  updateEditBar();load();
+}
+async function saveButtons(buttons){
+  await fetch(api+'/api/buttons',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(buttons)});
+  load();
+}
+async function deleteSelected(){
+  if(selected.size===0){toast('Nincs kijelölt gomb');return;}
+  if(!confirm(selected.size+' gomb törlése?'))return;
+  const rest=currentButtons.filter(b=>!selected.has(b.id));
+  selected.clear();updateEditBar();
+  await saveButtons(rest);
+  toast('Törölve');
+}
+function newId(){return Math.random().toString(16).slice(2,10);}
+async function addButton(){
+  const label=document.getElementById('newLabel').value.trim();
+  if(!label){toast('Add meg a gomb nevét');return;}
+  currentButtons.push({id:newId(),icon:document.getElementById('newIcon').value.trim()||'★',
+    label,style:'',action:document.getElementById('newAction').value,
+    value:document.getElementById('newValue').value.trim()});
+  document.getElementById('newLabel').value='';document.getElementById('newValue').value='';
+  await saveButtons(currentButtons);
+  toast('Gomb hozzáadva');
+}
+async function addBulk(){
+  const lines=document.getElementById('bulkText').value.split('\n').map(l=>l.trim()).filter(Boolean);
+  if(lines.length===0){toast('Írj be legalább egy sort');return;}
+  lines.forEach(line=>{
+    const parts=line.split('|').map(x=>x.trim());
+    currentButtons.push({id:newId(),icon:'★',label:parts[0],style:'',
+      action:parts[1]?'hotkey':'hotkey',value:parts[1]||''});
+  });
+  document.getElementById('bulkText').value='';
+  await saveButtons(currentButtons);
+  toast(lines.length+' gomb hozzáadva');
+}
+async function preset(name){
+  await fetch(api+'/api/preset?name='+name,{method:'POST',body:'{}'});
+  toast('Készlet betöltve');load();
+}
+async function loadSettings(){
+  try{
+    const s=await (await fetch(api+'/api/settings')).json();
+    document.getElementById('obsHost').value=s.obsHost;
+    document.getElementById('obsPort').value=s.obsPort;
+    document.getElementById('obsPass').value=s.obsPassword||'';
+    document.getElementById('autoStart').checked=s.autoStartStreamApp!==false;
+    document.getElementById('slobsToken').value=s.streamlabsToken||'';
+    document.getElementById('tsKey').value=s.teamSpeakApiKey||'';
+    document.getElementById('themeSel').value=s.theme||'gold';applyTheme(s.theme);
+    document.getElementById('langSel').value=s.language||'auto';applyLang(s.language);
+    document.getElementById('streamAppSel').value=s.streamApp||'obs';
+    const apps=await (await fetch(api+'/api/stream-apps')).json();
+    document.getElementById('streamApps').innerHTML=apps.map(a=>
+      '<div style="display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px">'
+      +'<b>'+a.icon+' '+a.name+'</b>'
+      +'<span style="color:'+(a.installed?(a.running?'#4ade80':'var(--accent2)'):'#6b7280')+';font-size:13px">'
+      +(a.installed?(a.running?'● fut':'telepítve'):'nincs telepítve')+'</span>'
+      +'<span style="color:var(--muted);font-size:12px">'+a.control+'</span>'
+      +(a.installed&&!a.running?'<button class="preset" style="margin-left:auto" onclick="launchStream(\''+a.id+'\')">Indítás</button>':'')
+      +'</div>').join('');
+  }catch(e){}
+}
+async function saveSettings(){
+  await fetch(api+'/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({obsHost:document.getElementById('obsHost').value||'127.0.0.1',
+      obsPort:parseInt(document.getElementById('obsPort').value)||4455,
+      obsPassword:document.getElementById('obsPass').value,
+      autoStartStreamApp:document.getElementById('autoStart').checked,
+      streamApp:document.getElementById('streamAppSel').value,
+      theme:document.getElementById('themeSel').value,
+      language:document.getElementById('langSel').value,
+      streamlabsToken:document.getElementById('slobsToken').value,
+      teamSpeakApiKey:document.getElementById('tsKey').value})});
+  toast('OBS beállítás mentve');
+}
+function showView(name,el){
+  ['buttons','presets','phone','monitor','settings'].forEach(v=>{
+    document.getElementById('view-'+v).style.display=v===name?'':'none';
+  });
+  document.querySelector('.main').scrollTop=0;
+  document.querySelectorAll('.side div[data-view]').forEach(d=>{
+    d.classList.toggle('on',d.dataset.view===name);
+  });
+}
+async function launchStream(id){
+  const j=await (await fetch(api+'/api/launch-stream?id='+id,{method:'POST',body:'{}'})).json();
+  toast(j.message);setTimeout(loadSettings,2500);
+}
+let t;
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(t);t=setTimeout(()=>el.classList.remove('show'),3200);
+}
+async function loadMetrics(){
+  try{
+    const m=await (await fetch(api+'/api/metrics')).json();
+    const bar=(pct)=>'<div style="height:8px;background:var(--panel);border-radius:99px;margin-top:10px;overflow:hidden"><div style="height:100%;width:'+Math.min(100,pct)+'%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px"></div></div>';
+    const card=(label,value,sub,pct)=>'<div class="card"><small>'+label+'</small><h2>'+value+'</h2><span>'+sub+'</span>'+(pct===null?'':bar(pct))+'</div>';
+    document.getElementById('metricCards').innerHTML=
+      card('Processzor',m.cpuPercent+'%','terhelés',m.cpuPercent)
+      +card('Memória',m.ramPercent+'%',m.ramUsedGb+' / '+m.ramTotalGb+' GB',m.ramPercent)
+      +(m.gpu?card('Videokártya',(m.gpuPercent??0)+'%',m.gpu,m.gpuPercent??0):'')
+      +card('Hálózat','↓ '+m.netDownMbps+' Mb/s','↑ '+m.netUpMbps+' Mb/s',null)
+      +card('Rendszerlemez',m.diskPercent+'%',m.diskFreeGb+' GB szabad',m.diskPercent)
+      +card('Üzemidő',m.uptime,'a PC bekapcsolása óta',null);
+  }catch(e){}
+}
+load();loadSettings();loadMetrics();setInterval(load,5000);setInterval(loadMetrics,2000);
+</script>
+</body>
+</html>
