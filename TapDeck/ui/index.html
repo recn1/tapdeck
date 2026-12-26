@@ -350,14 +350,19 @@ async function loadSettings(){
     document.getElementById('themeSel').value=s.theme||'gold';applyTheme(s.theme);
     document.getElementById('langSel').value=s.language||'auto';applyLang(s.language);
     document.getElementById('streamAppSel').value=s.streamApp||'obs';
+  }catch(e){}
+  loadStreamApps();
+}
+async function loadStreamApps(){
+  try{
     const apps=await (await fetch(api+'/api/stream-apps')).json();
     document.getElementById('streamApps').innerHTML=apps.map(a=>
       '<div style="display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px">'
       +'<b>'+a.icon+' '+a.name+'</b>'
       +'<span style="color:'+(a.installed?(a.running?'#4ade80':'var(--accent2)'):'#6b7280')+';font-size:13px">'
       +(a.installed?(a.running?'● '+t('running'):t('installed')):t('notInstalled'))+'</span>'
-      +'<span style="color:var(--muted);font-size:12px">'+a.control+'</span>'
-      +(a.installed&&!a.running?'<button class="preset" style="margin-left:auto" onclick="launchStream(\''+a.id+'\')">Indítás</button>':'')
+      +'<span style="color:var(--muted);font-size:12px">'+((CONTROL[curLang]||{})[a.id]||a.control)+'</span>'
+      +(a.installed&&!a.running?'<button class="preset" style="margin-left:auto" onclick="launchStream(\''+a.id+'\')">'+t('launch')+'</button>':'')
       +'</div>').join('');
   }catch(e){}
 }
