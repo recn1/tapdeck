@@ -193,8 +193,16 @@ body[data-theme="light"]{--bg:#f4f6fb;--bg2:#e8ecf5;--panel:#ffffff;--border:#d7
 <input id="obsHost" placeholder="127.0.0.1" size="12">
 <input id="obsPort" placeholder="4455" size="7">
 <input id="obsPass" type="password" data-i18n-ph="obsPassword" placeholder="OBS jelszó (ha van)" size="18">
-<input id="slobsToken" data-i18n-ph="slobsToken" placeholder="Streamlabs API token" size="22">
-<input id="tsKey" data-i18n-ph="tsKey" placeholder="TeamSpeak API kulcs" size="22">
+<button class="preset" onclick="saveSettings()" data-i18n="save">Mentés</button>
+</div>
+<div class="qr" style="flex-wrap:wrap">
+<div><b data-i18n="slobsSetup">Streamlabs beállítás</b><small data-i18n="slobsSetupSub">Streamlabs → Beállítások → Távoli vezérlés → API token másolása ide.</small></div>
+<input id="slobsToken" data-i18n-ph="slobsToken" placeholder="Streamlabs API token" size="30">
+<button class="preset" onclick="saveSettings()" data-i18n="save">Mentés</button>
+</div>
+<div class="qr" style="flex-wrap:wrap">
+<div><b data-i18n="tsSetup">TeamSpeak beállítás</b><small data-i18n="tsSetupSub">TeamSpeak → Eszközök → Beállítások → Kiegészítők → ClientQuery bekapcsolása, az API kulcs ide.</small></div>
+<input id="tsKey" data-i18n-ph="tsKey" placeholder="TeamSpeak API kulcs" size="30">
 <button class="preset" onclick="saveSettings()" data-i18n="save">Mentés</button>
 </div>
 </div>
