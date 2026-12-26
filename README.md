@@ -2,7 +2,7 @@
 
 **Your phone is your controller.** TapDeck turns your phone into a stream deck for your PC — big buttons for OBS, Discord, TeamSpeak, Streamlabs, vMix and media, in its own desktop window. No browser configurator, no IP addresses to type: scan the QR code and you are paired.
 
-![TapDeck icon](TapDeck/icon.png)
+![TapDeck demo](assets/demo.gif)
 
 ## Features
 
