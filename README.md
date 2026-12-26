@@ -39,3 +39,5 @@ dotnet publish TapDeck/TapDeck.csproj -c Release -r win-x64 --self-contained tru
 ## Credits & license
 
 TapDeck is an independent reimagining inspired by [DroidDeck](https://github.com/ggfto/DroidDeck) by Gabriel Freitas. Released under the Apache License 2.0; see LICENSE. Not affiliated with DroidDeck or Elgato.
+
+> **Have a spare tablet and only need OBS?** [Stream Deck OBS](https://github.com/recn1/stream-deck-obs) turns any tablet into a free Stream Deck for OBS Studio (Windows + Linux, 12 languages).
