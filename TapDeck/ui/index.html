@@ -57,13 +57,13 @@ body[data-theme="light"]{--bg:#f4f6fb;--bg2:#e8ecf5;--panel:#ffffff;--border:#d7
 </div>
 <div class="body">
   <div class="side">
-    <small>FŐMENÜ</small>
+    <small data-i18n="mainMenu">FŐMENÜ</small>
     <div class="on" data-view="buttons" onclick="showView('buttons',this)">▦&nbsp; <span data-i18n="buttons">Gombok</span></div>
     <div data-view="presets" onclick="showView('presets',this)">◫&nbsp; <span data-i18n="presets">Készletek</span></div>
     <div data-view="phone" onclick="showView('phone',this)">▣&nbsp; <span data-i18n="phone">Telefon</span></div>
-    <div data-view="monitor" onclick="showView('monitor',this)">📊&nbsp; Rendszer</div>
+    <div data-view="monitor" onclick="showView('monitor',this)">📊&nbsp; <span data-i18n="system">Rendszer</span></div>
     <div data-view="settings" onclick="showView('settings',this)">⚙&nbsp; <span data-i18n="settings">Beállítások</span></div>
-    <small style="margin-top:22px">GYORS</small>
+    <small style="margin-top:22px" data-i18n="quick">GYORS</small>
     <div onclick="preset('obs');showView('buttons')">●&nbsp; OBS</div>
     <div onclick="preset('discord');showView('buttons')">🎧&nbsp; Discord</div>
     <div onclick="preset('media');showView('buttons')">🎵&nbsp; Spotify</div>
@@ -71,13 +71,13 @@ body[data-theme="light"]{--bg:#f4f6fb;--bg2:#e8ecf5;--panel:#ffffff;--border:#d7
   <div class="main">
 <div id="view-buttons">
     <div class="cards">
-      <div class="card"><small>Gombok</small><h2 id="btnCount">–</h2><span>kattints egy gombra a teszteléshez</span></div>
-      <div class="card"><small>Telefon</small><h2 id="phoneState">—</h2><span id="phoneSub">párosításra vár</span></div>
-      <div class="card"><small>OBS állapot</small><h2 id="obsState">—</h2><span id="obsSub">ellenőrzés…</span></div>
+      <div class="card"><small data-i18n="buttons">Gombok</small><h2 id="btnCount">–</h2><span data-i18n="clickToTest">kattints egy gombra a teszteléshez</span></div>
+      <div class="card"><small data-i18n="phone">Telefon</small><h2 id="phoneState">—</h2><span id="phoneSub" data-i18n="pairingWait">párosításra vár</span></div>
+      <div class="card"><small data-i18n="obsState">OBS állapot</small><h2 id="obsState">—</h2><span id="obsSub" data-i18n="checking">ellenőrzés…</span></div>
     </div>
     <h4 data-i18n="myButtons">Gombjaim</h4>
 <div style="margin-bottom:14px">
-<button class="preset" onclick="preset('all')">Összes program</button>
+<button class="preset" onclick="preset('all')" data-i18n="allPrograms">Összes program</button>
 <button class="preset" onclick="preset('obs')">OBS</button>
 <button class="preset" onclick="preset('discord')">Discord</button>
 <button class="preset" onclick="preset('teamspeak')">TeamSpeak</button>
@@ -86,92 +86,92 @@ body[data-theme="light"]{--bg:#f4f6fb;--bg2:#e8ecf5;--panel:#ffffff;--border:#d7
 <button class="preset" onclick="preset('xsplit')">XSplit</button>
 <button class="preset" onclick="preset('prism')">PRISM</button>
 <button class="preset" onclick="preset('twitch')">Twitch</button>
-<button class="preset" onclick="preset('media')">Média</button>
+<button class="preset" onclick="preset('media')" data-i18n="media">Média</button>
 </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-<button class="preset" id="editToggle" onclick="toggleEdit()">✎ Szerkesztés</button>
-<button class="preset" id="addToggle" onclick="toggleAdd()">＋ Új gomb</button>
+<button class="preset" id="editToggle" onclick="toggleEdit()">✎ <span data-i18n="edit">Szerkesztés</span></button>
+<button class="preset" id="addToggle" onclick="toggleAdd()">＋ <span data-i18n="newButton">Új gomb</span></button>
 <span id="editBar" style="display:none;gap:8px">
-<button class="preset" onclick="selectAll()">Mind kijelölése</button>
+<button class="preset" onclick="selectAll()" data-i18n="selectAll">Mind kijelölése</button>
 <button class="preset" id="deleteSel" onclick="deleteSelected()" style="color:#fecaca;border-color:#b45309">Kijelöltek törlése (0)</button>
 </span>
 </div>
 <div id="addPanel" class="qr" style="display:none;flex-direction:column;align-items:stretch;margin:0 0 14px">
-<div><b>Új gomb hozzáadása</b><small>Töltsd ki, és kész. Több gombhoz írd őket külön sorba alul.</small></div>
+<div><b data-i18n="addButtonTitle">Új gomb hozzáadása</b><small data-i18n="addButtonSub">Töltsd ki, és kész. Több gombhoz írd őket külön sorba alul.</small></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
-<input id="newLabel" placeholder="Gomb neve" size="16">
-<input id="newIcon" placeholder="Ikon (pl. ★)" size="8" maxlength="2">
+<input id="newLabel" data-i18n-ph="buttonName" placeholder="Gomb neve" size="16">
+<input id="newIcon" data-i18n-ph="icon" placeholder="Ikon (pl. ★)" size="8" maxlength="2">
 <select id="newAction" style="background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px">
-<option value="hotkey">Gyorsbillentyű</option>
-<option value="obs-scene">OBS jelenet</option>
-<option value="obs-stream">OBS élő adás</option>
-<option value="obs-record">OBS felvétel</option>
-<option value="obs-mute">OBS némítás</option>
-<option value="media">Média gomb</option>
-<option value="url">Weboldal / program</option>
-<option value="ts-mute">TeamSpeak némítás</option>
-<option value="ts-deafen">TeamSpeak süketítés</option>
-<option value="slobs-stream">Streamlabs élő adás</option>
-<option value="slobs-record">Streamlabs felvétel</option>
+<option value="hotkey" data-i18n="hotkey">Gyorsbillentyű</option>
+<option value="obs-scene" data-i18n="obsScene">OBS jelenet</option>
+<option value="obs-stream" data-i18n="obsStream">OBS élő adás</option>
+<option value="obs-record" data-i18n="obsRecord">OBS felvétel</option>
+<option value="obs-mute" data-i18n="obsMute">OBS némítás</option>
+<option value="media" data-i18n="mediaButton">Média gomb</option>
+<option value="url" data-i18n="websiteApp">Weboldal / program</option>
+<option value="ts-mute" data-i18n="tsMute">TeamSpeak némítás</option>
+<option value="ts-deafen" data-i18n="tsDeafen">TeamSpeak süketítés</option>
+<option value="slobs-stream" data-i18n="slobsStream">Streamlabs élő adás</option>
+<option value="slobs-record" data-i18n="slobsRecord">Streamlabs felvétel</option>
 </select>
-<input id="newValue" placeholder="Érték (pl. ctrl+shift+m)" size="22">
-<button class="preset" onclick="addButton()">Hozzáadás</button>
+<input id="newValue" data-i18n-ph="valueExample" placeholder="Érték (pl. ctrl+shift+m)" size="22">
+<button class="preset" onclick="addButton()" data-i18n="add">Hozzáadás</button>
 </div>
-<div><b>Több gomb egyszerre</b><small>Egy sor = egy gomb. Formátum: Név | billentyűkombináció. Példa: Némítás | ctrl+shift+m</small></div>
+<div><b data-i18n="bulkTitle">Több gomb egyszerre</b><small data-i18n="bulkSub">Egy sor = egy gomb. Formátum: Név | billentyűkombináció. Példa: Némítás | ctrl+shift+m</small></div>
 <textarea id="bulkText" rows="4" placeholder="Némítás | ctrl+shift+m&#10;Kamera | ctrl+shift+c&#10;Jelenet váltás | ctrl+shift+s" style="background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:12px;font-size:14px"></textarea>
-<div><button class="preset" onclick="addBulk()">Összes hozzáadása</button></div>
+<div><button class="preset" onclick="addBulk()" data-i18n="addAll">Összes hozzáadása</button></div>
 </div>
 <div class="grid" id="grid"></div>
     <div class="qr">
       <img id="qrimg" src="__QR_DATA_URI__" width="96" height="96" style="border-radius:12px;background:#fff;padding:6px" alt="QR kód">
-      <div><b>Párosítás telefonnal</b><small>Olvasd be a QR kódot a telefonod kamerájával, és kész. Nincs IP-cím, nincs beállítás.</small><small id="pairUrl">__PAIR_URL__</small></div>
+      <div><b data-i18n="pairPhone">Párosítás telefonnal</b><small data-i18n="pairSub">Olvasd be a QR kódot a telefonod kamerájával, és kész. Nincs IP-cím, nincs beállítás.</small><small id="pairUrl">__PAIR_URL__</small></div>
     </div>
 </div>
 <div id="view-presets" style="display:none">
 <h4 data-i18n="presets">Készletek</h4>
-<p style="color:var(--muted);font-size:14px">Egy kattintással betölthető gombkészletek. A telefonon is azonnal megjelennek.</p>
+<p style="color:var(--muted);font-size:14px" data-i18n="presetsSub">Egy kattintással betölthető gombkészletek. A telefonon is azonnal megjelennek.</p>
 <div class="grid">
-<div class="btn gold" onclick="preset('all');showView('buttons')"><b>▦</b>Összes program</div>
-<div class="btn live" onclick="preset('obs');showView('buttons')"><b>●</b>OBS készlet</div>
-<div class="btn gold" onclick="preset('discord');showView('buttons')"><b>🎧</b>Discord készlet</div>
-<div class="btn" onclick="preset('media');showView('buttons')"><b>🎵</b>Média készlet</div>
-<div class="btn" onclick="preset('streamlabs');showView('buttons')"><b>◆</b>Streamlabs készlet</div>
-<div class="btn" onclick="preset('vmix');showView('buttons')"><b>▣</b>vMix készlet</div>
-<div class="btn" onclick="preset('teamspeak');showView('buttons')"><b>🎙</b>TeamSpeak készlet</div>
-<div class="btn" onclick="preset('xsplit');showView('buttons')"><b>✕</b>XSplit készlet</div>
-<div class="btn" onclick="preset('prism');showView('buttons')"><b>◈</b>PRISM készlet</div>
-<div class="btn" onclick="preset('twitch');showView('buttons')"><b>▤</b>Twitch Studio készlet</div>
+<div class="btn gold" onclick="preset('all');showView('buttons')"><b>▦</b><span data-i18n="allPrograms">Összes program</span></div>
+<div class="btn live" onclick="preset('obs');showView('buttons')"><b>●</b><span>OBS</span> <span data-i18n="presets">készlet</span></div>
+<div class="btn gold" onclick="preset('discord');showView('buttons')"><b>🎧</b><span>Discord</span> <span data-i18n="presets">készlet</span></div>
+<div class="btn" onclick="preset('media');showView('buttons')"><b>🎵</b><span>Média</span> <span data-i18n="presets">készlet</span></div>
+<div class="btn" onclick="preset('streamlabs');showView('buttons')"><b>◆</b><span>Streamlabs</span> <span data-i18n="presets">készlet</span></div>
+<div class="btn" onclick="preset('vmix');showView('buttons')"><b>▣</b><span>vMix</span> <span data-i18n="presets">készlet</span></div>
+<div class="btn" onclick="preset('teamspeak');showView('buttons')"><b>🎙</b><span>TeamSpeak</span> <span data-i18n="presets">készlet</span></div>
+<div class="btn" onclick="preset('xsplit');showView('buttons')"><b>✕</b><span>XSplit</span> <span data-i18n="presets">készlet</span></div>
+<div class="btn" onclick="preset('prism');showView('buttons')"><b>◈</b><span>PRISM</span> <span data-i18n="presets">készlet</span></div>
+<div class="btn" onclick="preset('twitch');showView('buttons')"><b>▤</b><span>Twitch Studio</span> <span data-i18n="presets">készlet</span></div>
 </div>
 <div class="qr" style="flex-direction:column;align-items:stretch">
-<div><b>Discord beállítás (egyszer kell)</b><small>A Discord alapból nem rendel billentyűt a némításhoz, ezért nem működött. Discord → Beállítások → Gyorsbillentyűk → Gyorsbillentyű hozzáadása: Némítás = Ctrl+Shift+M, Süketítés = Ctrl+Shift+D, Képernyő megosztás = Ctrl+Shift+S. Utána a TapDeck gombjai működnek, akkor is, ha a Discord a háttérben van.</small></div>
-<div><b>TeamSpeak beállítás</b><small>TeamSpeak → Eszközök → Beállítások → Kiegészítők → ClientQuery bekapcsolása. Az API kulcsot másold a TapDeck Beállításokba.</small></div>
-<div><b>Streamlabs beállítás</b><small>Streamlabs → Beállítások → Távoli vezérlés → API token másolása a TapDeck Beállításokba.</small></div>
+<div><b data-i18n="discordSetup">Discord beállítás (egyszer kell)</b><small data-i18n="discordSetupSub">A Discord alapból nem rendel billentyűt a némításhoz, ezért nem működött. Discord → Beállítások → Gyorsbillentyűk → Gyorsbillentyű hozzáadása: Némítás = Ctrl+Shift+M, Süketítés = Ctrl+Shift+D, Képernyő megosztás = Ctrl+Shift+S. Utána a TapDeck gombjai működnek, akkor is, ha a Discord a háttérben van.</small></div>
+<div><b data-i18n="tsSetup">TeamSpeak beállítás</b><small data-i18n="tsSetupSub">TeamSpeak → Eszközök → Beállítások → Kiegészítők → ClientQuery bekapcsolása. Az API kulcsot másold a TapDeck Beállításokba.</small></div>
+<div><b data-i18n="slobsSetup">Streamlabs beállítás</b><small data-i18n="slobsSetupSub">Streamlabs → Beállítások → Távoli vezérlés → API token másolása a TapDeck Beállításokba.</small></div>
 </div>
 </div>
 <div id="view-phone" style="display:none">
-<h4>Telefon párosítása</h4>
+<h4 data-i18n="phonePairing">Telefon párosítása</h4>
 <div class="qr">
 <img src="__QR_DATA_URI__" width="180" height="180" style="border-radius:14px;background:#fff;padding:8px" alt="QR kód">
-<div><b>1. Olvasd be a QR kódot</b><small>a telefonod kamerájával (ugyanaz a Wi-Fi kell).</small>
-<b style="display:block;margin-top:12px">2. Add hozzá a Főképernyőhöz</b><small>Safari: Megosztás → Főképernyőhöz adás. Így teljes képernyős appként indul.</small>
-<b style="display:block;margin-top:12px">3. Kész</b><small>a gombok a telefonon is működnek, változáskor maguktól frissülnek.</small></div>
+<div><b data-i18n="step1">1. Olvasd be a QR kódot</b><small data-i18n="step1Sub">a telefonod kamerájával (ugyanaz a Wi-Fi kell).</small>
+<b style="display:block;margin-top:12px" data-i18n="step2">2. Add hozzá a Főképernyőhöz</b><small data-i18n="step2Sub">Safari: Megosztás → Főképernyőhöz adás. Így teljes képernyős appként indul.</small>
+<b style="display:block;margin-top:12px" data-i18n="step3">3. Kész</b><small data-i18n="step3Sub">a gombok a telefonon is működnek, változáskor maguktól frissülnek.</small></div>
 </div>
 </div>
 <div id="view-monitor" style="display:none">
-<h4>Rendszerfigyelő</h4>
+<h4 data-i18n="systemMonitor">Rendszerfigyelő</h4>
 <div class="cards" id="metricCards"></div>
-<p style="color:var(--muted);font-size:13px">Élőben frissül. A videokártya terhelése NVIDIA kártyánál jelenik meg.</p>
+<p style="color:var(--muted);font-size:13px" data-i18n="monitorSub">Élőben frissül. A videokártya terhelése NVIDIA kártyánál jelenik meg.</p>
 </div>
 <div id="view-settings" style="display:none">
 <h4 data-i18n="settings">Beállítások</h4>
 <div class="qr" style="flex-wrap:wrap">
 <div><b data-i18n="design">Design</b><small data-i18n="designSub">A telefonon is ez a kinézet jelenik meg.</small></div>
-<select id="themeSel" onchange="applyTheme(this.value)" style="background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px">
+<select id="themeSel" onchange="applyTheme(this.value);persistLook()" style="background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px">
 <option value="gold">LuxAuto Gold</option><option value="neon">Obsidian Neon</option>
 <option value="cyan">Cyber Cyan</option><option value="glass">Glass Teal</option>
 <option value="sunset">Sunset</option><option value="light">Minimal Light</option></select>
 <div><b data-i18n="language">Nyelv</b><small data-i18n="languageSub">Automatikus: a rendszer nyelve.</small></div>
-<select id="langSel" onchange="applyLang(this.value)" style="background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px">
+<select id="langSel" onchange="applyLang(this.value);persistLook()" style="background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px">
 <option value="auto">Auto</option><option value="hu">Magyar</option><option value="en">English</option>
 <option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option>
 <option value="pt">Português</option><option value="it">Italiano</option><option value="pl">Polski</option>
@@ -179,9 +179,9 @@ body[data-theme="light"]{--bg:#f4f6fb;--bg2:#e8ecf5;--panel:#ffffff;--border:#d7
 <option value="ko">한국어</option></select>
 </div>
 <div class="qr" style="flex-direction:column;align-items:stretch">
-<div><b>Stream programok ezen a gépen</b><small>A TapDeck automatikusan felismeri a telepített programokat.</small></div>
+<div><b data-i18n="streamApps">Stream programok ezen a gépen</b><small data-i18n="streamAppsSub">A TapDeck automatikusan felismeri a telepített programokat.</small></div>
 <div id="streamApps" style="display:grid;gap:8px"></div>
-<label style="font-size:14px;color:var(--text)"><input type="checkbox" id="autoStart"> Automatikus indítás a TapDeckkel együtt:
+<label style="font-size:14px;color:var(--text)"><input type="checkbox" id="autoStart"> <span data-i18n="autoStart">Automatikus indítás a TapDeckkel együtt:</span>
 <select id="streamAppSel" style="background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px">
 <option value="obs">OBS Studio</option><option value="streamlabs">Streamlabs</option>
 <option value="vmix">vMix</option><option value="xsplit">XSplit</option>
@@ -189,13 +189,13 @@ body[data-theme="light"]{--bg:#f4f6fb;--bg2:#e8ecf5;--panel:#ffffff;--border:#d7
 </select></label>
 </div>
 <div class="qr" style="flex-wrap:wrap">
-<div><b>OBS beállítás</b><small>OBS → Eszközök → WebSocket szerver beállítások. Ha jelszót állítottál be, írd ide.</small></div>
+<div><b data-i18n="obsSettings">OBS beállítás</b><small data-i18n="obsSettingsSub">OBS → Eszközök → WebSocket szerver beállítások. Ha jelszót állítottál be, írd ide.</small></div>
 <input id="obsHost" placeholder="127.0.0.1" size="12">
 <input id="obsPort" placeholder="4455" size="7">
-<input id="obsPass" type="password" placeholder="OBS jelszó (ha van)" size="18">
+<input id="obsPass" type="password" data-i18n-ph="obsPassword" placeholder="OBS jelszó (ha van)" size="18">
 <input id="slobsToken" placeholder="Streamlabs API token" size="22">
 <input id="tsKey" placeholder="TeamSpeak API kulcs" size="22">
-<button class="preset" onclick="saveSettings()">Mentés</button>
+<button class="preset" onclick="saveSettings()" data-i18n="save">Mentés</button>
 </div>
 </div>
   </div>
@@ -204,29 +204,23 @@ body[data-theme="light"]{--bg:#f4f6fb;--bg2:#e8ecf5;--panel:#ffffff;--border:#d7
 <script>
 const api='http://localhost:4790';
 let editMode=false;const selected=new Set();let currentButtons=[];
-const I18N={
-hu:{buttons:'Gombok',presets:'Készletek',phone:'Telefon',settings:'Beállítások',myButtons:'Gombjaim',tagline:'A telefonod a vezérlőd',design:'Design',designSub:'A telefonon is ez a kinézet jelenik meg.',language:'Nyelv',languageSub:'Automatikus: a rendszer nyelve.'},
-en:{buttons:'Buttons',presets:'Presets',phone:'Phone',settings:'Settings',myButtons:'My buttons',tagline:'Your phone is your controller',design:'Design',designSub:'The phone uses the same look.',language:'Language',languageSub:'Automatic: system language.'},
-de:{buttons:'Tasten',presets:'Vorlagen',phone:'Telefon',settings:'Einstellungen',myButtons:'Meine Tasten',tagline:'Dein Telefon ist dein Controller',design:'Design',designSub:'Das Telefon nutzt dasselbe Aussehen.',language:'Sprache',languageSub:'Automatisch: Systemsprache.'},
-es:{buttons:'Botones',presets:'Preajustes',phone:'Teléfono',settings:'Ajustes',myButtons:'Mis botones',tagline:'Tu teléfono es tu mando',design:'Diseño',designSub:'El teléfono usa el mismo aspecto.',language:'Idioma',languageSub:'Automático: idioma del sistema.'},
-fr:{buttons:'Boutons',presets:'Préréglages',phone:'Téléphone',settings:'Paramètres',myButtons:'Mes boutons',tagline:'Ton téléphone est ta télécommande',design:'Design',designSub:'Le téléphone utilise le même style.',language:'Langue',languageSub:'Automatique : langue du système.'},
-pt:{buttons:'Botões',presets:'Predefinições',phone:'Telemóvel',settings:'Definições',myButtons:'Os meus botões',tagline:'O teu telemóvel é o teu comando',design:'Design',designSub:'O telemóvel usa o mesmo aspeto.',language:'Idioma',languageSub:'Automático: idioma do sistema.'},
-it:{buttons:'Pulsanti',presets:'Preset',phone:'Telefono',settings:'Impostazioni',myButtons:'I miei pulsanti',tagline:'Il tuo telefono è il tuo controller',design:'Design',designSub:'Il telefono usa lo stesso aspetto.',language:'Lingua',languageSub:'Automatico: lingua di sistema.'},
-pl:{buttons:'Przyciski',presets:'Presety',phone:'Telefon',settings:'Ustawienia',myButtons:'Moje przyciski',tagline:'Twój telefon to twój kontroler',design:'Wygląd',designSub:'Telefon używa tego samego wyglądu.',language:'Język',languageSub:'Automatycznie: język systemu.'},
-ru:{buttons:'Кнопки',presets:'Пресеты',phone:'Телефон',settings:'Настройки',myButtons:'Мои кнопки',tagline:'Ваш телефон — ваш контроллер',design:'Дизайн',designSub:'На телефоне тот же вид.',language:'Язык',languageSub:'Автоматически: язык системы.'},
-zh:{buttons:'按钮',presets:'预设',phone:'手机',settings:'设置',myButtons:'我的按钮',tagline:'你的手机就是你的控制器',design:'设计',designSub:'手机上使用相同外观。',language:'语言',languageSub:'自动：系统语言。'},
-ja:{buttons:'ボタン',presets:'プリセット',phone:'スマートフォン',settings:'設定',myButtons:'マイボタン',tagline:'スマホがコントローラーに',design:'デザイン',designSub:'スマホでも同じ見た目になります。',language:'言語',languageSub:'自動：システム言語。'},
-ko:{buttons:'버튼',presets:'프리셋',phone:'휴대폰',settings:'설정',myButtons:'내 버튼',tagline:'휴대폰이 컨트롤러가 됩니다',design:'디자인',designSub:'휴대폰에도 같은 디자인이 적용됩니다.',language:'언어',languageSub:'자동: 시스템 언어.'}
-};
+const I18N={"en": {"add": "Add", "addAll": "Add all", "addButtonSub": "Fill it in and you are done. For several buttons, write them below, one per line.", "addButtonTitle": "Add a new button", "allPrograms": "All programs", "autoStart": "Start automatically with TapDeck:", "bulkSub": "One line = one button. Format: Name | hotkey. Example: Mute | ctrl+shift+m", "bulkTitle": "Several buttons at once", "buttonAdded": "Button added", "buttonName": "Button name", "buttons": "Buttons", "buttonsAdded": "buttons added", "checking": "checking…", "clickToTest": "click a button to test it", "confirmDelete": "buttons will be deleted. Continue?", "connected": "Connected", "cpu": "Processor", "deleteSelected": "Delete selected", "deleted": "Deleted", "design": "Design", "designSub": "The phone uses the same look.", "discordSetup": "Discord setup (once)", "discordSetupSub": "Discord does not assign a key to mute by default, which is why it did not work. Discord → Settings → Keybinds → Add keybind: Mute = Ctrl+Shift+M, Deafen = Ctrl+Shift+D, Share screen = Ctrl+Shift+S. After that, TapDeck buttons work even when Discord is in the background.", "done": "Done", "edit": "Edit", "enterLine": "Enter at least one line", "enterName": "Enter the button name", "free": "free", "gpu": "Graphics card", "hotkey": "Hotkey", "icon": "Icon (e.g. ★)", "installed": "installed", "language": "Language", "languageSub": "Automatic: system language.", "launch": "Launch", "load": "load", "mainMenu": "MAIN MENU", "media": "Media", "mediaButton": "Media button", "memory": "Memory", "monitorSub": "Updates live. GPU load shows on NVIDIA cards.", "myButtons": "My buttons", "network": "Network", "newButton": "New button", "noSelection": "No button selected", "notInstalled": "not installed", "obsCheck": "is OBS running? WebSocket enabled?", "obsMute": "OBS mute", "obsPassword": "OBS password (if any)", "obsReachable": "Reachable", "obsRecord": "OBS record", "obsScene": "OBS scene", "obsSettings": "OBS settings", "obsSettingsSaved": "OBS settings saved", "obsSettingsSub": "OBS → Tools → WebSocket Server Settings. If you set a password, enter it here.", "obsState": "OBS status", "obsStream": "OBS go live", "pairPhone": "Pair your phone", "pairSub": "Scan the QR code with your phone camera. No IP address, no setup.", "pairingWait": "waiting to pair", "phone": "Phone", "phoneConnected": "Phone connected", "phoneNotPaired": "Phone not paired yet", "phonePairing": "Phone pairing", "phoneSeesButtons": "the phone sees your buttons", "presetLoaded": "Preset loaded", "presets": "Presets", "presetsSub": "One-click button presets. They appear on your phone instantly.", "quick": "QUICK", "running": "running", "save": "Save", "saved": "Saved", "selectAll": "Select all", "serverUnreachable": "TapDeck server is unreachable", "settings": "Settings", "sinceBoot": "since the PC was turned on", "slobsRecord": "Streamlabs record", "slobsSetup": "Streamlabs setup", "slobsSetupSub": "Streamlabs → Settings → Remote Control → copy the API token into TapDeck Settings.", "slobsStream": "Streamlabs go live", "step1": "1. Scan the QR code", "step1Sub": "with your phone camera (same Wi-Fi needed).", "step2": "2. Add to Home Screen", "step2Sub": "Safari: Share → Add to Home Screen. It launches as a full-screen app.", "step3": "3. Done", "step3Sub": "the buttons work on your phone and update automatically.", "streamApps": "Streaming apps on this PC", "streamAppsSub": "TapDeck automatically detects installed apps.", "system": "System", "systemDisk": "System disk", "systemMonitor": "System monitor", "tagline": "Your phone is your controller", "tsDeafen": "TeamSpeak deafen", "tsMute": "TeamSpeak mute", "tsSetup": "TeamSpeak setup", "tsSetupSub": "TeamSpeak → Tools → Options → Addons → enable ClientQuery. Paste the API key into TapDeck Settings.", "uptime": "Uptime", "valueExample": "Value (e.g. ctrl+shift+m)", "websiteApp": "Website / app"}, "hu": {"add": "Hozzáadás", "addAll": "Összes hozzáadása", "addButtonSub": "Töltsd ki, és kész. Több gombhoz írd őket külön sorba alul.", "addButtonTitle": "Új gomb hozzáadása", "allPrograms": "Összes program", "autoStart": "Automatikus indítás a TapDeckkel együtt:", "bulkSub": "Egy sor = egy gomb. Formátum: Név | billentyűkombináció. Példa: Némítás | ctrl+shift+m", "bulkTitle": "Több gomb egyszerre", "buttonAdded": "Gomb hozzáadva", "buttonName": "Gomb neve", "buttons": "Gombok", "buttonsAdded": "gomb hozzáadva", "checking": "ellenőrzés…", "clickToTest": "kattints egy gombra a teszteléshez", "confirmDelete": "gomb törlődik. Folytatod?", "connected": "Csatlakoztatva", "cpu": "Processzor", "deleteSelected": "Kijelöltek törlése", "deleted": "Törölve", "design": "Design", "designSub": "A telefonon is ez a kinézet jelenik meg.", "discordSetup": "Discord beállítás (egyszer kell)", "discordSetupSub": "A Discord alapból nem rendel billentyűt a némításhoz, ezért nem működött. Discord → Beállítások → Gyorsbillentyűk → Gyorsbillentyű hozzáadása: Némítás = Ctrl+Shift+M, Süketítés = Ctrl+Shift+D, Képernyő megosztás = Ctrl+Shift+S. Utána a TapDeck gombjai működnek, akkor is, ha a Discord a háttérben van.", "done": "Kész", "edit": "Szerkesztés", "enterLine": "Írj be legalább egy sort", "enterName": "Add meg a gomb nevét", "free": "szabad", "gpu": "Videokártya", "hotkey": "Gyorsbillentyű", "icon": "Ikon (pl. ★)", "installed": "telepítve", "language": "Nyelv", "languageSub": "Automatikus: a rendszer nyelve.", "launch": "Indítás", "load": "terhelés", "mainMenu": "FŐMENÜ", "media": "Média", "mediaButton": "Média gomb", "memory": "Memória", "monitorSub": "Élőben frissül. A videokártya terhelése NVIDIA kártyánál jelenik meg.", "myButtons": "Gombjaim", "network": "Hálózat", "newButton": "Új gomb", "noSelection": "Nincs kijelölt gomb", "notInstalled": "nincs telepítve", "obsCheck": "fut az OBS? WebSocket bekapcsolva?", "obsMute": "OBS némítás", "obsPassword": "OBS jelszó (ha van)", "obsReachable": "Elérhető", "obsRecord": "OBS felvétel", "obsScene": "OBS jelenet", "obsSettings": "OBS beállítás", "obsSettingsSaved": "OBS beállítás mentve", "obsSettingsSub": "OBS → Eszközök → WebSocket szerver beállítások. Ha jelszót állítottál be, írd ide.", "obsState": "OBS állapot", "obsStream": "OBS élő adás", "pairPhone": "Párosítás telefonnal", "pairSub": "Olvasd be a QR kódot a telefonod kamerájával, és kész. Nincs IP-cím, nincs beállítás.", "pairingWait": "párosításra vár", "phone": "Telefon", "phoneConnected": "Telefon csatlakoztatva", "phoneNotPaired": "Telefon még nincs párosítva", "phonePairing": "Telefon párosítása", "phoneSeesButtons": "a telefon látja a gombokat", "presetLoaded": "Készlet betöltve", "presets": "Készletek", "presetsSub": "Egy kattintással betölthető gombkészletek. A telefonon is azonnal megjelennek.", "quick": "GYORS", "running": "fut", "save": "Mentés", "saved": "Mentve", "selectAll": "Mind kijelölése", "serverUnreachable": "A TapDeck szerver nem érhető el", "settings": "Beállítások", "sinceBoot": "a PC bekapcsolása óta", "slobsRecord": "Streamlabs felvétel", "slobsSetup": "Streamlabs beállítás", "slobsSetupSub": "Streamlabs → Beállítások → Távoli vezérlés → API token másolása a TapDeck Beállításokba.", "slobsStream": "Streamlabs élő adás", "step1": "1. Olvasd be a QR kódot", "step1Sub": "a telefonod kamerájával (ugyanaz a Wi-Fi kell).", "step2": "2. Add hozzá a Főképernyőhöz", "step2Sub": "Safari: Megosztás → Főképernyőhöz adás. Így teljes képernyős appként indul.", "step3": "3. Kész", "step3Sub": "a gombok a telefonon is működnek, változáskor maguktól frissülnek.", "streamApps": "Stream programok ezen a gépen", "streamAppsSub": "A TapDeck automatikusan felismeri a telepített programokat.", "system": "Rendszer", "systemDisk": "Rendszerlemez", "systemMonitor": "Rendszerfigyelő", "tagline": "A telefonod a vezérlőd", "tsDeafen": "TeamSpeak süketítés", "tsMute": "TeamSpeak némítás", "tsSetup": "TeamSpeak beállítás", "tsSetupSub": "TeamSpeak → Eszközök → Beállítások → Kiegészítők → ClientQuery bekapcsolása. Az API kulcsot másold a TapDeck Beállításokba.", "uptime": "Üzemidő", "valueExample": "Érték (pl. ctrl+shift+m)", "websiteApp": "Weboldal / program"}, "de": {"add": "Hinzufügen", "addAll": "Alle hinzufügen", "addButtonSub": "Ausfüllen und fertig. Für mehrere Tasten unten je eine pro Zeile eintragen.", "addButtonTitle": "Neue Taste hinzufügen", "allPrograms": "Alle Programme", "autoStart": "Automatisch mit TapDeck starten:", "bulkSub": "Eine Zeile = eine Taste. Format: Name | Tastenkombination. Beispiel: Stumm | ctrl+shift+m", "bulkTitle": "Mehrere Tasten auf einmal", "buttonAdded": "Taste hinzugefügt", "buttonName": "Tastenname", "buttons": "Tasten", "buttonsAdded": "Tasten hinzugefügt", "checking": "wird geprüft…", "clickToTest": "zum Testen auf eine Taste klicken", "confirmDelete": "Tasten werden gelöscht. Fortfahren?", "connected": "Verbunden", "cpu": "Prozessor", "deleteSelected": "Ausgewählte löschen", "deleted": "Gelöscht", "design": "Design", "designSub": "Das Telefon nutzt dasselbe Aussehen.", "discordSetup": "Discord-Einrichtung (einmalig)", "discordSetupSub": "Discord weist dem Stummschalten standardmäßig keine Taste zu, deshalb hat es nicht funktioniert. Discord → Einstellungen → Tastenkombinationen → Tastenkombination hinzufügen: Stumm = Ctrl+Shift+M, Taub = Ctrl+Shift+D, Bildschirm teilen = Ctrl+Shift+S. Danach funktionieren die TapDeck-Tasten auch, wenn Discord im Hintergrund läuft.", "done": "Fertig", "edit": "Bearbeiten", "enterLine": "Mindestens eine Zeile eingeben", "enterName": "Tastennamen eingeben", "free": "frei", "gpu": "Grafikkarte", "hotkey": "Tastenkombination", "icon": "Symbol (z. B. ★)", "installed": "installiert", "language": "Sprache", "languageSub": "Automatisch: Systemsprache.", "launch": "Starten", "load": "Auslastung", "mainMenu": "HAUPTMENÜ", "media": "Medien", "mediaButton": "Medientaste", "memory": "Arbeitsspeicher", "monitorSub": "Wird live aktualisiert. Die GPU-Auslastung wird bei NVIDIA-Karten angezeigt.", "myButtons": "Meine Tasten", "network": "Netzwerk", "newButton": "Neue Taste", "noSelection": "Keine Taste ausgewählt", "notInstalled": "nicht installiert", "obsCheck": "läuft OBS? WebSocket aktiviert?", "obsMute": "OBS stumm", "obsPassword": "OBS-Passwort (falls vorhanden)", "obsReachable": "Erreichbar", "obsRecord": "OBS-Aufnahme", "obsScene": "OBS-Szene", "obsSettings": "OBS-Einstellungen", "obsSettingsSaved": "OBS-Einstellungen gespeichert", "obsSettingsSub": "OBS → Werkzeuge → WebSocket-Server-Einstellungen. Falls du ein Passwort gesetzt hast, trage es hier ein.", "obsState": "OBS-Status", "obsStream": "OBS Live gehen", "pairPhone": "Telefon koppeln", "pairSub": "Scanne den QR-Code mit der Handykamera. Keine IP-Adresse, keine Einrichtung.", "pairingWait": "wartet auf Kopplung", "phone": "Telefon", "phoneConnected": "Telefon verbunden", "phoneNotPaired": "Telefon noch nicht gekoppelt", "phonePairing": "Telefon koppeln", "phoneSeesButtons": "das Telefon sieht deine Tasten", "presetLoaded": "Vorlage geladen", "presets": "Vorlagen", "presetsSub": "Tastenvorlagen mit einem Klick. Sie erscheinen sofort auf deinem Telefon.", "quick": "SCHNELL", "running": "läuft", "save": "Speichern", "saved": "Gespeichert", "selectAll": "Alle auswählen", "serverUnreachable": "TapDeck-Server nicht erreichbar", "settings": "Einstellungen", "sinceBoot": "seit dem Einschalten des PCs", "slobsRecord": "Streamlabs-Aufnahme", "slobsSetup": "Streamlabs-Einrichtung", "slobsSetupSub": "Streamlabs → Einstellungen → Fernsteuerung → API-Token in die TapDeck-Einstellungen kopieren.", "slobsStream": "Streamlabs Live gehen", "step1": "1. QR-Code scannen", "step1Sub": "mit der Handykamera (gleiches WLAN nötig).", "step2": "2. Zum Startbildschirm hinzufügen", "step2Sub": "Safari: Teilen → Zum Home-Bildschirm. Startet als Vollbild-App.", "step3": "3. Fertig", "step3Sub": "die Tasten funktionieren auf dem Telefon und aktualisieren sich automatisch.", "streamApps": "Streaming-Apps auf diesem PC", "streamAppsSub": "TapDeck erkennt installierte Apps automatisch.", "system": "System", "systemDisk": "Systemlaufwerk", "systemMonitor": "Systemmonitor", "tagline": "Dein Telefon ist dein Controller", "tsDeafen": "TeamSpeak taub", "tsMute": "TeamSpeak stumm", "tsSetup": "TeamSpeak-Einrichtung", "tsSetupSub": "TeamSpeak → Extras → Optionen → Addons → ClientQuery aktivieren. Den API-Schlüssel in die TapDeck-Einstellungen einfügen.", "uptime": "Betriebszeit", "valueExample": "Wert (z. B. ctrl+shift+m)", "websiteApp": "Webseite / App"}, "es": {"add": "Añadir", "addAll": "Añadir todo", "addButtonSub": "Rellénalo y listo. Para varios botones, escríbelos abajo, uno por línea.", "addButtonTitle": "Añadir un botón nuevo", "allPrograms": "Todos los programas", "autoStart": "Iniciar automáticamente con TapDeck:", "bulkSub": "Una línea = un botón. Formato: Nombre | atajo. Ejemplo: Silenciar | ctrl+shift+m", "bulkTitle": "Varios botones a la vez", "buttonAdded": "Botón añadido", "buttonName": "Nombre del botón", "buttons": "Botones", "buttonsAdded": "botones añadidos", "checking": "comprobando…", "clickToTest": "haz clic en un botón para probarlo", "confirmDelete": "botones se eliminarán. ¿Continuar?", "connected": "Conectado", "cpu": "Procesador", "deleteSelected": "Eliminar seleccionados", "deleted": "Eliminado", "design": "Diseño", "designSub": "El teléfono usa el mismo aspecto.", "discordSetup": "Configuración de Discord (una vez)", "discordSetupSub": "Discord no asigna ninguna tecla para silenciar por defecto, por eso no funcionaba. Discord → Ajustes → Atajos de teclado → Añadir atajo: Silenciar = Ctrl+Shift+M, Ensordecer = Ctrl+Shift+D, Compartir pantalla = Ctrl+Shift+S. Después, los botones de TapDeck funcionan aunque Discord esté en segundo plano.", "done": "Listo", "edit": "Editar", "enterLine": "Escribe al menos una línea", "enterName": "Escribe el nombre del botón", "free": "libre", "gpu": "Tarjeta gráfica", "hotkey": "Atajo de teclado", "icon": "Icono (p. ej. ★)", "installed": "instalado", "language": "Idioma", "languageSub": "Automático: idioma del sistema.", "launch": "Iniciar", "load": "carga", "mainMenu": "MENÚ PRINCIPAL", "media": "Multimedia", "mediaButton": "Botón multimedia", "memory": "Memoria", "monitorSub": "Se actualiza en vivo. La carga de la GPU se muestra en tarjetas NVIDIA.", "myButtons": "Mis botones", "network": "Red", "newButton": "Botón nuevo", "noSelection": "Ningún botón seleccionado", "notInstalled": "no instalado", "obsCheck": "¿está OBS en marcha? ¿WebSocket activado?", "obsMute": "Silenciar OBS", "obsPassword": "Contraseña de OBS (si hay)", "obsReachable": "Accesible", "obsRecord": "Grabar en OBS", "obsScene": "Escena de OBS", "obsSettings": "Ajustes de OBS", "obsSettingsSaved": "Ajustes de OBS guardados", "obsSettingsSub": "OBS → Herramientas → Ajustes del servidor WebSocket. Si pusiste una contraseña, escríbela aquí.", "obsState": "Estado de OBS", "obsStream": "Transmitir en OBS", "pairPhone": "Vincula tu teléfono", "pairSub": "Escanea el código QR con la cámara del teléfono. Sin dirección IP, sin configuración.", "pairingWait": "esperando vinculación", "phone": "Teléfono", "phoneConnected": "Teléfono conectado", "phoneNotPaired": "Teléfono aún no vinculado", "phonePairing": "Vinculación del teléfono", "phoneSeesButtons": "el teléfono ve tus botones", "presetLoaded": "Preajuste cargado", "presets": "Preajustes", "presetsSub": "Preajustes de botones con un clic. Aparecen al instante en tu teléfono.", "quick": "RÁPIDO", "running": "en marcha", "save": "Guardar", "saved": "Guardado", "selectAll": "Seleccionar todo", "serverUnreachable": "El servidor de TapDeck no está accesible", "settings": "Ajustes", "sinceBoot": "desde que se encendió el PC", "slobsRecord": "Grabar en Streamlabs", "slobsSetup": "Configuración de Streamlabs", "slobsSetupSub": "Streamlabs → Ajustes → Control remoto → copia el token API en los Ajustes de TapDeck.", "slobsStream": "Transmitir en Streamlabs", "step1": "1. Escanea el código QR", "step1Sub": "con la cámara del teléfono (misma Wi-Fi).", "step2": "2. Añade a la pantalla de inicio", "step2Sub": "Safari: Compartir → Añadir a pantalla de inicio. Se abre como app a pantalla completa.", "step3": "3. Listo", "step3Sub": "los botones funcionan en tu teléfono y se actualizan automáticamente.", "streamApps": "Apps de streaming en este PC", "streamAppsSub": "TapDeck detecta automáticamente las apps instaladas.", "system": "Sistema", "systemDisk": "Disco del sistema", "systemMonitor": "Monitor del sistema", "tagline": "Tu teléfono es tu mando", "tsDeafen": "Ensordecer en TeamSpeak", "tsMute": "Silenciar en TeamSpeak", "tsSetup": "Configuración de TeamSpeak", "tsSetupSub": "TeamSpeak → Herramientas → Opciones → Complementos → activa ClientQuery. Pega la clave API en los Ajustes de TapDeck.", "uptime": "Tiempo activo", "valueExample": "Valor (p. ej. ctrl+shift+m)", "websiteApp": "Sitio web / app"}, "fr": {"add": "Ajouter", "addAll": "Tout ajouter", "addButtonSub": "Remplis et c'est prêt. Pour plusieurs boutons, écris-les ci-dessous, un par ligne.", "addButtonTitle": "Ajouter un nouveau bouton", "allPrograms": "Tous les programmes", "autoStart": "Démarrer automatiquement avec TapDeck :", "bulkSub": "Une ligne = un bouton. Format : Nom | raccourci. Exemple : Muet | ctrl+shift+m", "bulkTitle": "Plusieurs boutons à la fois", "buttonAdded": "Bouton ajouté", "buttonName": "Nom du bouton", "buttons": "Boutons", "buttonsAdded": "boutons ajoutés", "checking": "vérification…", "clickToTest": "clique sur un bouton pour le tester", "confirmDelete": "boutons seront supprimés. Continuer ?", "connected": "Connecté", "cpu": "Processeur", "deleteSelected": "Supprimer la sélection", "deleted": "Supprimé", "design": "Design", "designSub": "Le téléphone utilise le même style.", "discordSetup": "Configuration Discord (une fois)", "discordSetupSub": "Discord n'attribue aucune touche au mode muet par défaut, c'est pourquoi cela ne fonctionnait pas. Discord → Paramètres → Raccourcis clavier → Ajouter un raccourci : Muet = Ctrl+Shift+M, Sourd = Ctrl+Shift+D, Partager l'écran = Ctrl+Shift+S. Ensuite, les boutons TapDeck fonctionnent même quand Discord est en arrière-plan.", "done": "Terminé", "edit": "Modifier", "enterLine": "Écris au moins une ligne", "enterName": "Écris le nom du bouton", "free": "libre", "gpu": "Carte graphique", "hotkey": "Raccourci clavier", "icon": "Icône (ex. ★)", "installed": "installé", "language": "Langue", "languageSub": "Automatique : langue du système.", "launch": "Lancer", "load": "charge", "mainMenu": "MENU PRINCIPAL", "media": "Médias", "mediaButton": "Bouton média", "memory": "Mémoire", "monitorSub": "Mise à jour en direct. La charge GPU s'affiche sur les cartes NVIDIA.", "myButtons": "Mes boutons", "network": "Réseau", "newButton": "Nouveau bouton", "noSelection": "Aucun bouton sélectionné", "notInstalled": "non installé", "obsCheck": "OBS est-il lancé ? WebSocket activé ?", "obsMute": "Muet OBS", "obsPassword": "Mot de passe OBS (si défini)", "obsReachable": "Accessible", "obsRecord": "Enregistrement OBS", "obsScene": "Scène OBS", "obsSettings": "Paramètres OBS", "obsSettingsSaved": "Paramètres OBS enregistrés", "obsSettingsSub": "OBS → Outils → Paramètres du serveur WebSocket. Si tu as défini un mot de passe, écris-le ici.", "obsState": "État d'OBS", "obsStream": "Direct OBS", "pairPhone": "Associe ton téléphone", "pairSub": "Scanne le QR code avec l'appareil photo du téléphone. Aucune adresse IP, aucune configuration.", "pairingWait": "en attente d'association", "phone": "Téléphone", "phoneConnected": "Téléphone connecté", "phoneNotPaired": "Téléphone pas encore associé", "phonePairing": "Association du téléphone", "phoneSeesButtons": "le téléphone voit tes boutons", "presetLoaded": "Préréglage chargé", "presets": "Préréglages", "presetsSub": "Préréglages de boutons en un clic. Ils apparaissent instantanément sur ton téléphone.", "quick": "RAPIDE", "running": "en cours", "save": "Enregistrer", "saved": "Enregistré", "selectAll": "Tout sélectionner", "serverUnreachable": "Le serveur TapDeck est inaccessible", "settings": "Paramètres", "sinceBoot": "depuis l'allumage du PC", "slobsRecord": "Enregistrement Streamlabs", "slobsSetup": "Configuration Streamlabs", "slobsSetupSub": "Streamlabs → Paramètres → Contrôle à distance → copie le jeton API dans les Paramètres TapDeck.", "slobsStream": "Direct Streamlabs", "step1": "1. Scanne le QR code", "step1Sub": "avec l'appareil photo du téléphone (même Wi-Fi requis).", "step2": "2. Ajoute à l'écran d'accueil", "step2Sub": "Safari : Partager → Sur l'écran d'accueil. Se lance en plein écran comme une app.", "step3": "3. Terminé", "step3Sub": "les boutons fonctionnent sur ton téléphone et se mettent à jour automatiquement.", "streamApps": "Apps de streaming sur ce PC", "streamAppsSub": "TapDeck détecte automatiquement les apps installées.", "system": "Système", "systemDisk": "Disque système", "systemMonitor": "Moniteur système", "tagline": "Ton téléphone est ta télécommande", "tsDeafen": "Sourd TeamSpeak", "tsMute": "Muet TeamSpeak", "tsSetup": "Configuration TeamSpeak", "tsSetupSub": "TeamSpeak → Outils → Options → Extensions → active ClientQuery. Colle la clé API dans les Paramètres TapDeck.", "uptime": "Temps de fonctionnement", "valueExample": "Valeur (ex. ctrl+shift+m)", "websiteApp": "Site web / app"}, "pt": {"add": "Adicionar", "addAll": "Adicionar tudo", "addButtonSub": "Preenche e está feito. Para vários botões, escreve-os abaixo, um por linha.", "addButtonTitle": "Adicionar um novo botão", "allPrograms": "Todos os programas", "autoStart": "Iniciar automaticamente com o TapDeck:", "bulkSub": "Uma linha = um botão. Formato: Nome | atalho. Exemplo: Silenciar | ctrl+shift+m", "bulkTitle": "Vários botões de uma vez", "buttonAdded": "Botão adicionado", "buttonName": "Nome do botão", "buttons": "Botões", "buttonsAdded": "botões adicionados", "checking": "a verificar…", "clickToTest": "clica num botão para o testar", "confirmDelete": "botões serão eliminados. Continuar?", "connected": "Ligado", "cpu": "Processador", "deleteSelected": "Eliminar selecionados", "deleted": "Eliminado", "design": "Design", "designSub": "O telemóvel usa o mesmo aspeto.", "discordSetup": "Configuração do Discord (uma vez)", "discordSetupSub": "O Discord não atribui uma tecla ao silêncio por predefinição, e é por isso que não funcionava. Discord → Definições → Atalhos de teclado → Adicionar atalho: Silenciar = Ctrl+Shift+M, Ensurdecer = Ctrl+Shift+D, Partilhar ecrã = Ctrl+Shift+S. Depois disso, os botões do TapDeck funcionam mesmo com o Discord em segundo plano.", "done": "Concluir", "edit": "Editar", "enterLine": "Escreve pelo menos uma linha", "enterName": "Escreve o nome do botão", "free": "livre", "gpu": "Placa gráfica", "hotkey": "Atalho de teclado", "icon": "Ícone (ex.: ★)", "installed": "instalado", "language": "Idioma", "languageSub": "Automático: idioma do sistema.", "launch": "Iniciar", "load": "carga", "mainMenu": "MENU PRINCIPAL", "media": "Multimédia", "mediaButton": "Botão multimédia", "memory": "Memória", "monitorSub": "Atualiza em tempo real. A carga da placa gráfica aparece em placas NVIDIA.", "myButtons": "Os meus botões", "network": "Rede", "newButton": "Novo botão", "noSelection": "Nenhum botão selecionado", "notInstalled": "não instalado", "obsCheck": "o OBS está a correr? O WebSocket está ativado?", "obsMute": "Silenciar no OBS", "obsPassword": "Palavra-passe do OBS (se houver)", "obsReachable": "Acessível", "obsRecord": "Gravar no OBS", "obsScene": "Cena do OBS", "obsSettings": "Definições do OBS", "obsSettingsSaved": "Definições do OBS guardadas", "obsSettingsSub": "OBS → Ferramentas → Definições do servidor WebSocket. Se definiste uma palavra-passe, escreve-a aqui.", "obsState": "Estado do OBS", "obsStream": "Transmitir no OBS", "pairPhone": "Emparelhar o telemóvel", "pairSub": "Lê o código QR com a câmara do telemóvel. Sem endereço IP, sem configuração.", "pairingWait": "à espera de emparelhamento", "phone": "Telemóvel", "phoneConnected": "Telemóvel ligado", "phoneNotPaired": "Telemóvel ainda não emparelhado", "phonePairing": "Emparelhamento do telemóvel", "phoneSeesButtons": "o telemóvel vê os teus botões", "presetLoaded": "Predefinição carregada", "presets": "Predefinições", "presetsSub": "Predefinições de botões com um clique. Aparecem instantaneamente no telemóvel.", "quick": "RÁPIDO", "running": "a correr", "save": "Guardar", "saved": "Guardado", "selectAll": "Selecionar tudo", "serverUnreachable": "O servidor do TapDeck está inacessível", "settings": "Definições", "sinceBoot": "desde que o PC foi ligado", "slobsRecord": "Gravar no Streamlabs", "slobsSetup": "Configuração do Streamlabs", "slobsSetupSub": "Streamlabs → Definições → Controlo remoto → copia o token da API para as Definições do TapDeck.", "slobsStream": "Transmitir no Streamlabs", "step1": "1. Lê o código QR", "step1Sub": "com a câmara do telemóvel (é preciso a mesma rede Wi-Fi).", "step2": "2. Adicionar ao ecrã principal", "step2Sub": "Safari: Partilhar → Adicionar ao ecrã principal. Abre como uma aplicação em ecrã inteiro.", "step3": "3. Pronto", "step3Sub": "os botões funcionam no telemóvel e atualizam-se automaticamente.", "streamApps": "Aplicações de transmissão neste PC", "streamAppsSub": "O TapDeck deteta automaticamente as aplicações instaladas.", "system": "Sistema", "systemDisk": "Disco do sistema", "systemMonitor": "Monitor do sistema", "tagline": "O teu telemóvel é o teu comando", "tsDeafen": "Ensordecer no TeamSpeak", "tsMute": "Silenciar no TeamSpeak", "tsSetup": "Configuração do TeamSpeak", "tsSetupSub": "TeamSpeak → Ferramentas → Opções → Extras → ativa o ClientQuery. Cola a chave da API nas Definições do TapDeck.", "uptime": "Tempo de atividade", "valueExample": "Valor (ex.: ctrl+shift+m)", "websiteApp": "Site / aplicação"}, "it": {"add": "Aggiungi", "addAll": "Aggiungi tutto", "addButtonSub": "Compila e hai finito. Per più pulsanti, scrivili sotto, uno per riga.", "addButtonTitle": "Aggiungi un nuovo pulsante", "allPrograms": "Tutti i programmi", "autoStart": "Avvia automaticamente con TapDeck:", "bulkSub": "Una riga = un pulsante. Formato: Nome | scorciatoia. Esempio: Disattiva audio | ctrl+shift+m", "bulkTitle": "Più pulsanti in una volta", "buttonAdded": "Pulsante aggiunto", "buttonName": "Nome del pulsante", "buttons": "Pulsanti", "buttonsAdded": "pulsanti aggiunti", "checking": "verifica in corso…", "clickToTest": "fai clic su un pulsante per provarlo", "confirmDelete": "pulsanti verranno eliminati. Continuare?", "connected": "Collegato", "cpu": "Processore", "deleteSelected": "Elimina selezionati", "deleted": "Eliminato", "design": "Design", "designSub": "Il telefono usa lo stesso aspetto.", "discordSetup": "Configurazione di Discord (una volta)", "discordSetupSub": "Discord non assegna un tasto alla disattivazione dell'audio per impostazione predefinita, ed è per questo che non funzionava. Discord → Impostazioni → Scorciatoie → Aggiungi scorciatoia: Disattiva audio = Ctrl+Shift+M, Disattiva altoparlanti = Ctrl+Shift+D, Condividi schermo = Ctrl+Shift+S. Dopodiché i pulsanti di TapDeck funzionano anche con Discord in background.", "done": "Fine", "edit": "Modifica", "enterLine": "Inserisci almeno una riga", "enterName": "Inserisci il nome del pulsante", "free": "libero", "gpu": "Scheda grafica", "hotkey": "Scorciatoia", "icon": "Icona (es. ★)", "installed": "installato", "language": "Lingua", "languageSub": "Automatico: lingua di sistema.", "launch": "Avvia", "load": "carico", "mainMenu": "MENU PRINCIPALE", "media": "Media", "mediaButton": "Pulsante media", "memory": "Memoria", "monitorSub": "Si aggiorna in tempo reale. Il carico della GPU viene mostrato sulle schede NVIDIA.", "myButtons": "I miei pulsanti", "network": "Rete", "newButton": "Nuovo pulsante", "noSelection": "Nessun pulsante selezionato", "notInstalled": "non installato", "obsCheck": "OBS è in esecuzione? WebSocket è attivo?", "obsMute": "Disattiva audio OBS", "obsPassword": "Password OBS (se presente)", "obsReachable": "Raggiungibile", "obsRecord": "Registra OBS", "obsScene": "Scena OBS", "obsSettings": "Impostazioni OBS", "obsSettingsSaved": "Impostazioni OBS salvate", "obsSettingsSub": "OBS → Strumenti → Impostazioni server WebSocket. Se hai impostato una password, inseriscila qui.", "obsState": "Stato OBS", "obsStream": "Vai in diretta OBS", "pairPhone": "Associa il telefono", "pairSub": "Scansiona il codice QR con la fotocamera del telefono. Nessun indirizzo IP, nessuna configurazione.", "pairingWait": "in attesa di associazione", "phone": "Telefono", "phoneConnected": "Telefono collegato", "phoneNotPaired": "Telefono non ancora associato", "phonePairing": "Associazione telefono", "phoneSeesButtons": "il telefono vede i tuoi pulsanti", "presetLoaded": "Preset caricato", "presets": "Preset", "presetsSub": "Preset di pulsanti con un clic. Compaiono subito sul telefono.", "quick": "RAPIDO", "running": "in esecuzione", "save": "Salva", "saved": "Salvato", "selectAll": "Seleziona tutto", "serverUnreachable": "Il server TapDeck non è raggiungibile", "settings": "Impostazioni", "sinceBoot": "da quando il PC è stato acceso", "slobsRecord": "Registra Streamlabs", "slobsSetup": "Configurazione Streamlabs", "slobsSetupSub": "Streamlabs → Impostazioni → Controllo remoto → copia il token API nelle Impostazioni di TapDeck.", "slobsStream": "Vai in diretta Streamlabs", "step1": "1. Scansiona il codice QR", "step1Sub": "con la fotocamera del telefono (serve la stessa rete Wi-Fi).", "step2": "2. Aggiungi alla schermata Home", "step2Sub": "Safari: Condividi → Aggiungi a Home. Si avvia come app a schermo intero.", "step3": "3. Fatto", "step3Sub": "i pulsanti funzionano sul telefono e si aggiornano automaticamente.", "streamApps": "App di streaming su questo PC", "streamAppsSub": "TapDeck rileva automaticamente le app installate.", "system": "Sistema", "systemDisk": "Disco di sistema", "systemMonitor": "Monitor di sistema", "tagline": "Il tuo telefono è il tuo controller", "tsDeafen": "Disattiva altoparlanti TeamSpeak", "tsMute": "Disattiva audio TeamSpeak", "tsSetup": "Configurazione TeamSpeak", "tsSetupSub": "TeamSpeak → Strumenti → Opzioni → Componenti aggiuntivi → attiva ClientQuery. Incolla la chiave API nelle Impostazioni di TapDeck.", "uptime": "Tempo di attività", "valueExample": "Valore (es. ctrl+shift+m)", "websiteApp": "Sito web / app"}, "pl": {"add": "Dodaj", "addAll": "Dodaj wszystko", "addButtonSub": "Wypełnij i gotowe. Aby dodać kilka przycisków, wpisz je poniżej, po jednym w wierszu.", "addButtonTitle": "Dodaj nowy przycisk", "allPrograms": "Wszystkie programy", "autoStart": "Uruchamiaj automatycznie z TapDeck:", "bulkSub": "Jeden wiersz = jeden przycisk. Format: Nazwa | skrót. Przykład: Wycisz | ctrl+shift+m", "bulkTitle": "Kilka przycisków naraz", "buttonAdded": "Dodano przycisk", "buttonName": "Nazwa przycisku", "buttons": "Przyciski", "buttonsAdded": "przycisków dodano", "checking": "sprawdzanie…", "clickToTest": "kliknij przycisk, aby go przetestować", "confirmDelete": "przycisków zostanie usuniętych. Kontynuować?", "connected": "Połączono", "cpu": "Procesor", "deleteSelected": "Usuń zaznaczone", "deleted": "Usunięto", "design": "Wygląd", "designSub": "Telefon używa tego samego wyglądu.", "discordSetup": "Konfiguracja Discorda (raz)", "discordSetupSub": "Discord domyślnie nie przypisuje klawisza do wyciszenia, dlatego to nie działało. Discord → Ustawienia → Skróty klawiszowe → Dodaj skrót: Wycisz = Ctrl+Shift+M, Ogłusz = Ctrl+Shift+D, Udostępnij ekran = Ctrl+Shift+S. Potem przyciski TapDeck działają nawet, gdy Discord działa w tle.", "done": "Gotowe", "edit": "Edytuj", "enterLine": "Wpisz co najmniej jeden wiersz", "enterName": "Wpisz nazwę przycisku", "free": "wolne", "gpu": "Karta graficzna", "hotkey": "Skrót klawiszowy", "icon": "Ikona (np. ★)", "installed": "zainstalowano", "language": "Język", "languageSub": "Automatycznie: język systemu.", "launch": "Uruchom", "load": "obciążenie", "mainMenu": "MENU GŁÓWNE", "media": "Media", "mediaButton": "Przycisk mediów", "memory": "Pamięć", "monitorSub": "Aktualizuje się na żywo. Obciążenie GPU pokazuje się na kartach NVIDIA.", "myButtons": "Moje przyciski", "network": "Sieć", "newButton": "Nowy przycisk", "noSelection": "Nie zaznaczono przycisku", "notInstalled": "nie zainstalowano", "obsCheck": "czy OBS działa? Czy WebSocket jest włączony?", "obsMute": "Wycisz OBS", "obsPassword": "Hasło OBS (jeśli jest)", "obsReachable": "Dostępny", "obsRecord": "Nagrywaj OBS", "obsScene": "Scena OBS", "obsSettings": "Ustawienia OBS", "obsSettingsSaved": "Zapisano ustawienia OBS", "obsSettingsSub": "OBS → Narzędzia → Ustawienia serwera WebSocket. Jeśli ustawiłeś hasło, wpisz je tutaj.", "obsState": "Stan OBS", "obsStream": "Transmisja OBS", "pairPhone": "Sparuj telefon", "pairSub": "Zeskanuj kod QR aparatem telefonu. Bez adresu IP, bez konfiguracji.", "pairingWait": "oczekiwanie na sparowanie", "phone": "Telefon", "phoneConnected": "Telefon połączony", "phoneNotPaired": "Telefon jeszcze nie sparowany", "phonePairing": "Parowanie telefonu", "phoneSeesButtons": "telefon widzi Twoje przyciski", "presetLoaded": "Wczytano preset", "presets": "Presety", "presetsSub": "Presety przycisków jednym kliknięciem. Pojawiają się od razu na telefonie.", "quick": "SZYBKIE", "running": "działa", "save": "Zapisz", "saved": "Zapisano", "selectAll": "Zaznacz wszystko", "serverUnreachable": "Serwer TapDeck jest niedostępny", "settings": "Ustawienia", "sinceBoot": "od włączenia komputera", "slobsRecord": "Nagrywaj Streamlabs", "slobsSetup": "Konfiguracja Streamlabs", "slobsSetupSub": "Streamlabs → Ustawienia → Zdalne sterowanie → skopiuj token API do Ustawień TapDeck.", "slobsStream": "Transmisja Streamlabs", "step1": "1. Zeskanuj kod QR", "step1Sub": "aparatem telefonu (potrzebna ta sama sieć Wi-Fi).", "step2": "2. Dodaj do ekranu głównego", "step2Sub": "Safari: Udostępnij → Dodaj do ekranu początkowego. Uruchamia się jak aplikacja na cały ekran.", "step3": "3. Gotowe", "step3Sub": "przyciski działają na telefonie i aktualizują się automatycznie.", "streamApps": "Aplikacje do streamingu na tym komputerze", "streamAppsSub": "TapDeck automatycznie wykrywa zainstalowane aplikacje.", "system": "System", "systemDisk": "Dysk systemowy", "systemMonitor": "Monitor systemu", "tagline": "Twój telefon to twój kontroler", "tsDeafen": "Ogłusz TeamSpeak", "tsMute": "Wycisz TeamSpeak", "tsSetup": "Konfiguracja TeamSpeak", "tsSetupSub": "TeamSpeak → Narzędzia → Opcje → Dodatki → włącz ClientQuery. Wklej klucz API do Ustawień TapDeck.", "uptime": "Czas pracy", "valueExample": "Wartość (np. ctrl+shift+m)", "websiteApp": "Strona / aplikacja"}, "ru": {"add": "Добавить", "addAll": "Добавить все", "addButtonSub": "Заполните — и готово. Для нескольких кнопок напишите их ниже, по одной в строке.", "addButtonTitle": "Добавить новую кнопку", "allPrograms": "Все программы", "autoStart": "Запускать автоматически с TapDeck:", "bulkSub": "Одна строка = одна кнопка. Формат: Название | сочетание клавиш. Пример: Выкл. микрофон | ctrl+shift+m", "bulkTitle": "Несколько кнопок сразу", "buttonAdded": "Кнопка добавлена", "buttonName": "Название кнопки", "buttons": "Кнопки", "buttonsAdded": "кнопок добавлено", "checking": "проверка…", "clickToTest": "нажмите кнопку, чтобы проверить", "confirmDelete": "кнопок будет удалено. Продолжить?", "connected": "Подключено", "cpu": "Процессор", "deleteSelected": "Удалить выбранные", "deleted": "Удалено", "design": "Дизайн", "designSub": "На телефоне тот же вид.", "discordSetup": "Настройка Discord (один раз)", "discordSetupSub": "Discord по умолчанию не назначает клавишу для выключения микрофона, поэтому это не работало. Discord → Настройки → Горячие клавиши → Добавить: Выкл. микрофон = Ctrl+Shift+M, Выкл. звук = Ctrl+Shift+D, Демонстрация экрана = Ctrl+Shift+S. После этого кнопки TapDeck работают, даже когда Discord в фоне.", "done": "Готово", "edit": "Изменить", "enterLine": "Введите хотя бы одну строку", "enterName": "Введите название кнопки", "free": "свободно", "gpu": "Видеокарта", "hotkey": "Сочетание клавиш", "icon": "Значок (напр. ★)", "installed": "установлено", "language": "Язык", "languageSub": "Автоматически: язык системы.", "launch": "Запустить", "load": "нагрузка", "mainMenu": "ГЛАВНОЕ МЕНЮ", "media": "Медиа", "mediaButton": "Медиакнопка", "memory": "Память", "monitorSub": "Обновляется в реальном времени. Нагрузка видеокарты показывается на картах NVIDIA.", "myButtons": "Мои кнопки", "network": "Сеть", "newButton": "Новая кнопка", "noSelection": "Кнопка не выбрана", "notInstalled": "не установлено", "obsCheck": "OBS запущен? WebSocket включён?", "obsMute": "Выкл. микрофон OBS", "obsPassword": "Пароль OBS (если есть)", "obsReachable": "Доступен", "obsRecord": "Запись OBS", "obsScene": "Сцена OBS", "obsSettings": "Настройки OBS", "obsSettingsSaved": "Настройки OBS сохранены", "obsSettingsSub": "OBS → Сервис → Настройки сервера WebSocket. Если вы задали пароль, введите его здесь.", "obsState": "Состояние OBS", "obsStream": "Эфир OBS", "pairPhone": "Подключить телефон", "pairSub": "Отсканируйте QR-код камерой телефона. Без IP-адреса и настроек.", "pairingWait": "ожидание подключения", "phone": "Телефон", "phoneConnected": "Телефон подключён", "phoneNotPaired": "Телефон ещё не подключён", "phonePairing": "Подключение телефона", "phoneSeesButtons": "телефон видит ваши кнопки", "presetLoaded": "Пресет загружен", "presets": "Пресеты", "presetsSub": "Пресеты кнопок в один клик. Сразу появляются на телефоне.", "quick": "БЫСТРЫЙ ДОСТУП", "running": "запущено", "save": "Сохранить", "saved": "Сохранено", "selectAll": "Выбрать все", "serverUnreachable": "Сервер TapDeck недоступен", "settings": "Настройки", "sinceBoot": "с момента включения ПК", "slobsRecord": "Запись Streamlabs", "slobsSetup": "Настройка Streamlabs", "slobsSetupSub": "Streamlabs → Настройки → Удалённое управление → скопируйте токен API в настройки TapDeck.", "slobsStream": "Эфир Streamlabs", "step1": "1. Отсканируйте QR-код", "step1Sub": "камерой телефона (нужна та же сеть Wi-Fi).", "step2": "2. Добавьте на главный экран", "step2Sub": "Safari: Поделиться → На экран «Домой». Запускается как приложение на весь экран.", "step3": "3. Готово", "step3Sub": "кнопки работают на телефоне и обновляются автоматически.", "streamApps": "Стриминговые программы на этом ПК", "streamAppsSub": "TapDeck автоматически определяет установленные программы.", "system": "Система", "systemDisk": "Системный диск", "systemMonitor": "Монитор системы", "tagline": "Ваш телефон — ваш контроллер", "tsDeafen": "Выкл. звук TeamSpeak", "tsMute": "Выкл. микрофон TeamSpeak", "tsSetup": "Настройка TeamSpeak", "tsSetupSub": "TeamSpeak → Инструменты → Параметры → Дополнения → включите ClientQuery. Вставьте ключ API в настройки TapDeck.", "uptime": "Время работы", "valueExample": "Значение (напр. ctrl+shift+m)", "websiteApp": "Сайт / программа"}, "zh": {"add": "添加", "addAll": "全部添加", "addButtonSub": "填好即可。多个按钮请在下方逐行填写。", "addButtonTitle": "添加新按钮", "allPrograms": "所有程序", "autoStart": "随 TapDeck 自动启动：", "bulkSub": "一行 = 一个按钮。格式：名称 | 快捷键。例如：静音 | ctrl+shift+m", "bulkTitle": "一次添加多个按钮", "buttonAdded": "按钮已添加", "buttonName": "按钮名称", "buttons": "按钮", "buttonsAdded": "个按钮已添加", "checking": "正在检查…", "clickToTest": "点击按钮进行测试", "confirmDelete": "个按钮将被删除。继续吗？", "connected": "已连接", "cpu": "处理器", "deleteSelected": "删除所选", "deleted": "已删除", "design": "设计", "designSub": "手机上使用相同外观。", "discordSetup": "Discord 设置（只需一次）", "discordSetupSub": "Discord 默认不为静音分配按键，这就是它不工作的原因。Discord → 设置 → 快捷键 → 添加快捷键：静音 = Ctrl+Shift+M，耳机静音 = Ctrl+Shift+D，分享屏幕 = Ctrl+Shift+S。之后，即使 Discord 在后台，TapDeck 按钮也能工作。", "done": "完成", "edit": "编辑", "enterLine": "至少输入一行", "enterName": "请输入按钮名称", "free": "可用", "gpu": "显卡", "hotkey": "快捷键", "icon": "图标（例如 ★）", "installed": "已安装", "language": "语言", "languageSub": "自动：系统语言。", "launch": "启动", "load": "负载", "mainMenu": "主菜单", "media": "媒体", "mediaButton": "媒体按钮", "memory": "内存", "monitorSub": "实时更新。GPU 负载在 NVIDIA 显卡上显示。", "myButtons": "我的按钮", "network": "网络", "newButton": "新按钮", "noSelection": "未选择按钮", "notInstalled": "未安装", "obsCheck": "OBS 正在运行吗？WebSocket 已启用吗？", "obsMute": "OBS 静音", "obsPassword": "OBS 密码（如有）", "obsReachable": "可连接", "obsRecord": "OBS 录制", "obsScene": "OBS 场景", "obsSettings": "OBS 设置", "obsSettingsSaved": "OBS 设置已保存", "obsSettingsSub": "OBS → 工具 → WebSocket 服务器设置。如果你设置了密码，请在此输入。", "obsState": "OBS 状态", "obsStream": "OBS 开始直播", "pairPhone": "配对你的手机", "pairSub": "用手机摄像头扫描二维码。无需 IP 地址，无需设置。", "pairingWait": "等待配对", "phone": "手机", "phoneConnected": "手机已连接", "phoneNotPaired": "手机尚未配对", "phonePairing": "手机配对", "phoneSeesButtons": "手机可以看到你的按钮", "presetLoaded": "预设已加载", "presets": "预设", "presetsSub": "一键按钮预设。它们会立即出现在你的手机上。", "quick": "快捷", "running": "正在运行", "save": "保存", "saved": "已保存", "selectAll": "全选", "serverUnreachable": "无法连接 TapDeck 服务器", "settings": "设置", "sinceBoot": "自电脑开机以来", "slobsRecord": "Streamlabs 录制", "slobsSetup": "Streamlabs 设置", "slobsSetupSub": "Streamlabs → 设置 → 远程控制 → 将 API 令牌复制到 TapDeck 设置中。", "slobsStream": "Streamlabs 开始直播", "step1": "1. 扫描二维码", "step1Sub": "使用手机摄像头（需要同一 Wi-Fi）。", "step2": "2. 添加到主屏幕", "step2Sub": "Safari：分享 → 添加到主屏幕。它将以全屏应用启动。", "step3": "3. 完成", "step3Sub": "按钮在手机上可用，并会自动更新。", "streamApps": "此电脑上的直播应用", "streamAppsSub": "TapDeck 会自动检测已安装的应用。", "system": "系统", "systemDisk": "系统磁盘", "systemMonitor": "系统监视器", "tagline": "你的手机就是你的控制器", "tsDeafen": "TeamSpeak 耳机静音", "tsMute": "TeamSpeak 静音", "tsSetup": "TeamSpeak 设置", "tsSetupSub": "TeamSpeak → 工具 → 选项 → 插件 → 启用 ClientQuery。将 API 密钥粘贴到 TapDeck 设置中。", "uptime": "运行时间", "valueExample": "值（例如 ctrl+shift+m）", "websiteApp": "网站 / 应用"}, "ja": {"add": "追加", "addAll": "すべて追加", "addButtonSub": "入力すれば完了です。複数のボタンは下に1行ずつ書いてください。", "addButtonTitle": "新しいボタンを追加", "allPrograms": "すべてのプログラム", "autoStart": "TapDeck と一緒に自動起動：", "bulkSub": "1行 = 1ボタン。形式：名前 | ホットキー。例：ミュート | ctrl+shift+m", "bulkTitle": "複数のボタンを一度に追加", "buttonAdded": "ボタンを追加しました", "buttonName": "ボタン名", "buttons": "ボタン", "buttonsAdded": "個のボタンを追加しました", "checking": "確認中…", "clickToTest": "ボタンをクリックしてテスト", "confirmDelete": "個のボタンが削除されます。続けますか？", "connected": "接続済み", "cpu": "プロセッサ", "deleteSelected": "選択を削除", "deleted": "削除しました", "design": "デザイン", "designSub": "スマホでも同じ見た目になります。", "discordSetup": "Discord 設定（1回だけ）", "discordSetupSub": "Discord はデフォルトでミュートにキーを割り当てていないため、動作しませんでした。Discord → 設定 → キーバインド → キーバインドを追加：ミュート = Ctrl+Shift+M、スピーカーミュート = Ctrl+Shift+D、画面共有 = Ctrl+Shift+S。その後は Discord がバックグラウンドでも TapDeck のボタンが動作します。", "done": "完了", "edit": "編集", "enterLine": "少なくとも1行入力してください", "enterName": "ボタン名を入力してください", "free": "空き", "gpu": "グラフィックカード", "hotkey": "ホットキー", "icon": "アイコン（例：★）", "installed": "インストール済み", "language": "言語", "languageSub": "自動：システム言語。", "launch": "起動", "load": "負荷", "mainMenu": "メインメニュー", "media": "メディア", "mediaButton": "メディアボタン", "memory": "メモリ", "monitorSub": "リアルタイム更新。GPU 負荷は NVIDIA カードで表示されます。", "myButtons": "マイボタン", "network": "ネットワーク", "newButton": "新しいボタン", "noSelection": "ボタンが選択されていません", "notInstalled": "未インストール", "obsCheck": "OBS は起動していますか？WebSocket は有効ですか？", "obsMute": "OBS ミュート", "obsPassword": "OBS パスワード（あれば）", "obsReachable": "接続可能", "obsRecord": "OBS 録画", "obsScene": "OBS シーン", "obsSettings": "OBS 設定", "obsSettingsSaved": "OBS 設定を保存しました", "obsSettingsSub": "OBS → ツール → WebSocket サーバー設定。パスワードを設定した場合はここに入力してください。", "obsState": "OBS 状態", "obsStream": "OBS 配信開始", "pairPhone": "スマホをペアリング", "pairSub": "スマホのカメラで QR コードをスキャン。IP アドレスも設定も不要です。", "pairingWait": "ペアリング待ち", "phone": "スマートフォン", "phoneConnected": "スマホ接続済み", "phoneNotPaired": "スマホはまだペアリングされていません", "phonePairing": "スマホのペアリング", "phoneSeesButtons": "スマホにボタンが表示されています", "presetLoaded": "プリセットを読み込みました", "presets": "プリセット", "presetsSub": "ワンクリックのボタンプリセット。スマホにすぐ表示されます。", "quick": "クイック", "running": "実行中", "save": "保存", "saved": "保存しました", "selectAll": "すべて選択", "serverUnreachable": "TapDeck サーバーに接続できません", "settings": "設定", "sinceBoot": "PC の電源を入れてから", "slobsRecord": "Streamlabs 録画", "slobsSetup": "Streamlabs 設定", "slobsSetupSub": "Streamlabs → 設定 → リモートコントロール → API トークンを TapDeck 設定にコピーしてください。", "slobsStream": "Streamlabs 配信開始", "step1": "1. QR コードをスキャン", "step1Sub": "スマホのカメラで（同じ Wi-Fi が必要）。", "step2": "2. ホーム画面に追加", "step2Sub": "Safari：共有 → ホーム画面に追加。全画面アプリとして起動します。", "step3": "3. 完了", "step3Sub": "ボタンはスマホで動作し、自動更新されます。", "streamApps": "この PC の配信アプリ", "streamAppsSub": "TapDeck がインストール済みアプリを自動検出します。", "system": "システム", "systemDisk": "システムディスク", "systemMonitor": "システムモニター", "tagline": "スマホがコントローラーに", "tsDeafen": "TeamSpeak スピーカーミュート", "tsMute": "TeamSpeak ミュート", "tsSetup": "TeamSpeak 設定", "tsSetupSub": "TeamSpeak → ツール → オプション → アドオン → ClientQuery を有効化。API キーを TapDeck 設定に貼り付けてください。", "uptime": "稼働時間", "valueExample": "値（例：ctrl+shift+m）", "websiteApp": "Webサイト / アプリ"}, "ko": {"add": "추가", "addAll": "모두 추가", "addButtonSub": "입력하면 끝입니다. 여러 버튼은 아래에 한 줄씩 쓰세요.", "addButtonTitle": "새 버튼 추가", "allPrograms": "모든 프로그램", "autoStart": "TapDeck와 함께 자동 시작:", "bulkSub": "한 줄 = 버튼 하나. 형식: 이름 | 단축키. 예: 음소거 | ctrl+shift+m", "bulkTitle": "여러 버튼 한 번에 추가", "buttonAdded": "버튼이 추가되었습니다", "buttonName": "버튼 이름", "buttons": "버튼", "buttonsAdded": "개의 버튼이 추가되었습니다", "checking": "확인 중…", "clickToTest": "버튼을 클릭해 테스트", "confirmDelete": "개의 버튼이 삭제됩니다. 계속할까요?", "connected": "연결됨", "cpu": "프로세서", "deleteSelected": "선택 삭제", "deleted": "삭제됨", "design": "디자인", "designSub": "휴대폰에도 같은 디자인이 적용됩니다.", "discordSetup": "Discord 설정 (한 번만)", "discordSetupSub": "Discord는 기본적으로 음소거에 키를 할당하지 않아 작동하지 않았습니다. Discord → 설정 → 키바인드 → 키바인드 추가: 음소거 = Ctrl+Shift+M, 헤드셋 음소거 = Ctrl+Shift+D, 화면 공유 = Ctrl+Shift+S. 이후에는 Discord가 백그라운드에 있어도 TapDeck 버튼이 작동합니다.", "done": "완료", "edit": "편집", "enterLine": "최소 한 줄을 입력하세요", "enterName": "버튼 이름을 입력하세요", "free": "여유", "gpu": "그래픽 카드", "hotkey": "단축키", "icon": "아이콘 (예: ★)", "installed": "설치됨", "language": "언어", "languageSub": "자동: 시스템 언어.", "launch": "실행", "load": "부하", "mainMenu": "메인 메뉴", "media": "미디어", "mediaButton": "미디어 버튼", "memory": "메모리", "monitorSub": "실시간 업데이트. GPU 부하는 NVIDIA 카드에서 표시됩니다.", "myButtons": "내 버튼", "network": "네트워크", "newButton": "새 버튼", "noSelection": "선택된 버튼 없음", "notInstalled": "설치되지 않음", "obsCheck": "OBS가 실행 중인가요? WebSocket이 켜져 있나요?", "obsMute": "OBS 음소거", "obsPassword": "OBS 비밀번호 (있는 경우)", "obsReachable": "연결 가능", "obsRecord": "OBS 녹화", "obsScene": "OBS 장면", "obsSettings": "OBS 설정", "obsSettingsSaved": "OBS 설정이 저장되었습니다", "obsSettingsSub": "OBS → 도구 → WebSocket 서버 설정. 비밀번호를 설정했다면 여기에 입력하세요.", "obsState": "OBS 상태", "obsStream": "OBS 방송 시작", "pairPhone": "휴대폰 페어링", "pairSub": "휴대폰 카메라로 QR 코드를 스캔하세요. IP 주소도 설정도 필요 없습니다.", "pairingWait": "페어링 대기 중", "phone": "휴대폰", "phoneConnected": "휴대폰 연결됨", "phoneNotPaired": "휴대폰이 아직 페어링되지 않음", "phonePairing": "휴대폰 페어링", "phoneSeesButtons": "휴대폰에 버튼이 표시됩니다", "presetLoaded": "프리셋이 로드되었습니다", "presets": "프리셋", "presetsSub": "원클릭 버튼 프리셋. 휴대폰에 즉시 나타납니다.", "quick": "빠른 실행", "running": "실행 중", "save": "저장", "saved": "저장됨", "selectAll": "모두 선택", "serverUnreachable": "TapDeck 서버에 연결할 수 없음", "settings": "설정", "sinceBoot": "PC를 켠 이후", "slobsRecord": "Streamlabs 녹화", "slobsSetup": "Streamlabs 설정", "slobsSetupSub": "Streamlabs → 설정 → 원격 제어 → API 토큰을 TapDeck 설정에 복사하세요.", "slobsStream": "Streamlabs 방송 시작", "step1": "1. QR 코드 스캔", "step1Sub": "휴대폰 카메라로 (같은 Wi-Fi 필요).", "step2": "2. 홈 화면에 추가", "step2Sub": "Safari: 공유 → 홈 화면에 추가. 전체 화면 앱으로 실행됩니다.", "step3": "3. 완료", "step3Sub": "버튼이 휴대폰에서 작동하고 자동으로 업데이트됩니다.", "streamApps": "이 PC의 방송 앱", "streamAppsSub": "TapDeck가 설치된 앱을 자동으로 감지합니다.", "system": "시스템", "systemDisk": "시스템 디스크", "systemMonitor": "시스템 모니터", "tagline": "휴대폰이 컨트롤러가 됩니다", "tsDeafen": "TeamSpeak 헤드셋 음소거", "tsMute": "TeamSpeak 음소거", "tsSetup": "TeamSpeak 설정", "tsSetupSub": "TeamSpeak → 도구 → 옵션 → 애드온 → ClientQuery 활성화. API 키를 TapDeck 설정에 붙여넣으세요.", "uptime": "가동 시간", "valueExample": "값 (예: ctrl+shift+m)", "websiteApp": "웹사이트 / 앱"}};
+let curLang="hu";
+function t(k){return (I18N[curLang]||I18N.en)[k]||I18N.en[k]||k;}
 function applyTheme(t){document.body.dataset.theme=t||'gold';}
 function applyLang(l){
   let lang=l;
   if(!lang||lang==='auto')lang=(navigator.language||'en').slice(0,2);
-  const dict=I18N[lang]||I18N.en;
+  if(!I18N[lang])lang='en';
+  curLang=lang;
   document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const v=dict[el.dataset.i18n];if(v)el.textContent=v;
+    const v=t(el.dataset.i18n);if(v)el.textContent=v;
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const v=t(el.dataset.i18nPh);if(v)el.placeholder=v;
   });
   document.documentElement.lang=lang;
+  updateEditBar();load();loadMetrics();
 }
 
 async function load(){
@@ -263,32 +257,32 @@ async function load(){
         if(label.trim()===''){
           const rest=buttons.filter(x=>x.id!==b.id);
           await fetch(api+'/api/buttons',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rest)});
-          toast('Gomb törölve');load();return;
+          toast(t('deleted'));load();return;
         }
         const value=prompt('Érték (jelenet neve / billentyű / program):',b.value||'');
         if(value===null)return;
         b.label=label;b.value=value;
         await fetch(api+'/api/buttons',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(buttons)});
-        toast('Mentve');load();
+        toast(t('saved'));load();
       };
       grid.appendChild(d);
     });
     const st=await (await fetch(api+'/api/status')).json();
-    document.getElementById('phoneState').textContent=st.phoneConnected?'Csatlakoztatva':'—';
-    document.getElementById('phoneSub').textContent=st.phoneConnected?'a telefon látja a gombokat':'párosításra vár';
+    document.getElementById('phoneState').textContent=st.phoneConnected?t('connected'):'—';
+    document.getElementById('phoneSub').textContent=st.phoneConnected?t('phoneSeesButtons'):t('pairingWait');
     document.getElementById('pill').innerHTML=st.phoneConnected
-      ?'<b style="color:#4ade80">●</b> Telefon csatlakoztatva'
-      :'<b>●</b> Telefon még nincs párosítva';
+      ?'<b style="color:#4ade80">●</b> '+t('phoneConnected')
+      :'<b>●</b> '+t('phoneNotPaired');
     document.getElementById('pairUrl').textContent=st.pairUrl;
-    document.getElementById('obsState').textContent=st.obsConnected?'Elérhető':'—';
-    document.getElementById('obsSub').textContent=st.obsConnected?'WebSocket kapcsolódva':'fut az OBS? WebSocket bekapcsolva?';
-  }catch(e){toast('A TapDeck szerver nem érhető el');}
+    document.getElementById('obsState').textContent=st.obsConnected?t('obsReachable'):'—';
+    document.getElementById('obsSub').textContent=st.obsConnected?'WebSocket':t('obsCheck');
+  }catch(e){toast(t('serverUnreachable'));}
 }
 
 function toggleEdit(){
   editMode=!editMode;
   if(!editMode)selected.clear();
-  document.getElementById('editToggle').textContent=editMode?'✓ Kész':'✎ Szerkesztés';
+  document.getElementById('editToggle').innerHTML=editMode?'✓ '+t('done'):'✎ '+t('edit');
   document.getElementById('editBar').style.display=editMode?'flex':'none';
   updateEditBar();load();
 }
@@ -297,7 +291,7 @@ function toggleAdd(){
   p.style.display=p.style.display==='none'?'flex':'none';
 }
 function updateEditBar(){
-  document.getElementById('deleteSel').textContent='Kijelöltek törlése ('+selected.size+')';
+  document.getElementById('deleteSel').textContent=t('deleteSelected')+' ('+selected.size+')';
 }
 function selectAll(){
   currentButtons.forEach(b=>selected.add(b.id));
@@ -308,27 +302,27 @@ async function saveButtons(buttons){
   load();
 }
 async function deleteSelected(){
-  if(selected.size===0){toast('Nincs kijelölt gomb');return;}
-  if(!confirm(selected.size+' gomb törlése?'))return;
+  if(selected.size===0){toast(t('noSelection'));return;}
+  if(!confirm(selected.size+' '+t('confirmDelete')))return;
   const rest=currentButtons.filter(b=>!selected.has(b.id));
   selected.clear();updateEditBar();
   await saveButtons(rest);
-  toast('Törölve');
+  toast(t('deleted'));
 }
 function newId(){return Math.random().toString(16).slice(2,10);}
 async function addButton(){
   const label=document.getElementById('newLabel').value.trim();
-  if(!label){toast('Add meg a gomb nevét');return;}
+  if(!label){toast(t('enterName'));return;}
   currentButtons.push({id:newId(),icon:document.getElementById('newIcon').value.trim()||'★',
     label,style:'',action:document.getElementById('newAction').value,
     value:document.getElementById('newValue').value.trim()});
   document.getElementById('newLabel').value='';document.getElementById('newValue').value='';
   await saveButtons(currentButtons);
-  toast('Gomb hozzáadva');
+  toast(t('buttonAdded'));
 }
 async function addBulk(){
   const lines=document.getElementById('bulkText').value.split('\n').map(l=>l.trim()).filter(Boolean);
-  if(lines.length===0){toast('Írj be legalább egy sort');return;}
+  if(lines.length===0){toast(t('enterLine'));return;}
   lines.forEach(line=>{
     const parts=line.split('|').map(x=>x.trim());
     currentButtons.push({id:newId(),icon:'★',label:parts[0],style:'',
@@ -336,11 +330,11 @@ async function addBulk(){
   });
   document.getElementById('bulkText').value='';
   await saveButtons(currentButtons);
-  toast(lines.length+' gomb hozzáadva');
+  toast(lines.length+' '+t('buttonsAdded'));
 }
 async function preset(name){
   await fetch(api+'/api/preset?name='+name,{method:'POST',body:'{}'});
-  toast('Készlet betöltve');load();
+  toast(t('presetLoaded'));load();
 }
 async function loadSettings(){
   try{
@@ -359,10 +353,18 @@ async function loadSettings(){
       '<div style="display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px">'
       +'<b>'+a.icon+' '+a.name+'</b>'
       +'<span style="color:'+(a.installed?(a.running?'#4ade80':'var(--accent2)'):'#6b7280')+';font-size:13px">'
-      +(a.installed?(a.running?'● fut':'telepítve'):'nincs telepítve')+'</span>'
+      +(a.installed?(a.running?'● '+t('running'):t('installed')):t('notInstalled'))+'</span>'
       +'<span style="color:var(--muted);font-size:12px">'+a.control+'</span>'
       +(a.installed&&!a.running?'<button class="preset" style="margin-left:auto" onclick="launchStream(\''+a.id+'\')">Indítás</button>':'')
       +'</div>').join('');
+  }catch(e){}
+}
+async function persistLook(){
+  try{
+    const s=await (await fetch(api+'/api/settings')).json();
+    s.theme=document.getElementById('themeSel').value;
+    s.language=document.getElementById('langSel').value;
+    await fetch(api+'/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(s)});
   }catch(e){}
 }
 async function saveSettings(){
@@ -376,7 +378,7 @@ async function saveSettings(){
       language:document.getElementById('langSel').value,
       streamlabsToken:document.getElementById('slobsToken').value,
       teamSpeakApiKey:document.getElementById('tsKey').value})});
-  toast('OBS beállítás mentve');
+  toast(t('obsSettingsSaved'));
 }
 function showView(name,el){
   ['buttons','presets','phone','monitor','settings'].forEach(v=>{
@@ -391,11 +393,11 @@ async function launchStream(id){
   const j=await (await fetch(api+'/api/launch-stream?id='+id,{method:'POST',body:'{}'})).json();
   toast(j.message);setTimeout(loadSettings,2500);
 }
-let t;
+let toastTimer;
 function toast(msg){
   const el=document.getElementById('toast');
   el.textContent=msg;el.classList.add('show');
-  clearTimeout(t);t=setTimeout(()=>el.classList.remove('show'),3200);
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200);
 }
 async function loadMetrics(){
   try{
@@ -403,12 +405,12 @@ async function loadMetrics(){
     const bar=(pct)=>'<div style="height:8px;background:var(--panel);border-radius:99px;margin-top:10px;overflow:hidden"><div style="height:100%;width:'+Math.min(100,pct)+'%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px"></div></div>';
     const card=(label,value,sub,pct)=>'<div class="card"><small>'+label+'</small><h2>'+value+'</h2><span>'+sub+'</span>'+(pct===null?'':bar(pct))+'</div>';
     document.getElementById('metricCards').innerHTML=
-      card('Processzor',m.cpuPercent+'%','terhelés',m.cpuPercent)
-      +card('Memória',m.ramPercent+'%',m.ramUsedGb+' / '+m.ramTotalGb+' GB',m.ramPercent)
-      +(m.gpu?card('Videokártya',(m.gpuPercent??0)+'%',m.gpu,m.gpuPercent??0):'')
-      +card('Hálózat','↓ '+m.netDownMbps+' Mb/s','↑ '+m.netUpMbps+' Mb/s',null)
-      +card('Rendszerlemez',m.diskPercent+'%',m.diskFreeGb+' GB szabad',m.diskPercent)
-      +card('Üzemidő',m.uptime,'a PC bekapcsolása óta',null);
+      card(t('cpu'),m.cpuPercent+'%',t('load'),m.cpuPercent)
+      +card(t('memory'),m.ramPercent+'%',m.ramUsedGb+' / '+m.ramTotalGb+' GB',m.ramPercent)
+      +(m.gpu?card(t('gpu'),(m.gpuPercent??0)+'%',m.gpu,m.gpuPercent??0):'')
+      +card(t('network'),'↓ '+m.netDownMbps+' Mb/s','↑ '+m.netUpMbps+' Mb/s',null)
+      +card(t('systemDisk'),m.diskPercent+'%',m.diskFreeGb+' GB '+t('free'),m.diskPercent)
+      +card(t('uptime'),m.uptime,t('sinceBoot'),null);
   }catch(e){}
 }
 load();loadSettings();loadMetrics();setInterval(load,5000);setInterval(loadMetrics,2000);

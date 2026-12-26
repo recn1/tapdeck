@@ -34,7 +34,7 @@ body[data-theme="light"]{--bg:#f4f6fb;--bg2:#e8ecf5;--panel:#ffffff;--border:#d7
 <body>
 <div class="top">
   <div class="logo"><i></i><i></i><i></i><i></i></div>
-  <div><b>TapDeck</b><span id="sub">Csatlakozva a PC-hez</span></div>
+  <div><b>TapDeck</b><span id="sub">Connected to PC</span></div>
   <div class="status" id="status">● Élő</div>
 </div>
 <div id="metrics" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div>
@@ -48,6 +48,9 @@ async function load(){
   try{
     const st=await (await fetch('/api/status',{headers})).json();
     if(st.theme)document.body.dataset.theme=st.theme;
+    const lang=(st.language&&st.language!=='auto')?st.language:(navigator.language||'en').slice(0,2);
+    const sub={hu:'Csatlakozva a PC-hez',en:'Connected to PC',de:'Mit PC verbunden',es:'Conectado al PC',fr:'Connecté au PC',pt:'Ligado ao PC',it:'Connesso al PC',pl:'Połączono z PC',ru:'Подключено к ПК',zh:'已连接到电脑',ja:'PCに接続中',ko:'PC에 연결됨'};
+    document.getElementById('sub').textContent=sub[lang]||sub.en;
     const r=await fetch('/api/buttons',{headers});
     if(!r.ok)throw new Error(r.status);
     const buttons=await r.json();
